@@ -54,8 +54,8 @@ export default function App() {
           onSelectPackage={handleSelectPackage}
         />
         <BrandStatement />
-        <WorldGlobe />
-        <PackageSlider onSelectPackage={handleSelectPackage} />
+        {/* <WorldGlobe /> */}
+        {/* <PackageSlider onSelectPackage={handleSelectPackage} /> */}
       </main>
       <FloatingWhatsApp />
       <PackageDetailsModal
