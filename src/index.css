@@ -1,0 +1,370 @@
+@import "tailwindcss";
+
+/**
+ * Fahad Travel — Centralized Visual Design System (Tailwind CSS v4)
+ *
+ * Verification status:
+ * - VERIFIED from supplied Fahad Travel logo (public/assets/aistudio/favicon_15bf2e85.png):
+ *     --color-brand-black: #000000
+ *     --color-brand-gold:  #c8ab6f (dominant range #c6ae66–#c9ad6e)
+ * - VERIFIED from supplied reference screenshot (public/assets/aistudio/image_5d86b75b.png):
+ *     Header bg:             #ffffff (height ~73px)
+ *     Header link green:     #248069 (4.81:1 on #ffffff)
+ *     Header CTA dark pill:  #0d1c08 (17.70:1 with #ffffff)
+ *     Hero solid green bg:   #217660 (5.49:1 with #ffffff)
+ *     Floating WA circle:    #2db742
+ *     Floating WA label box: #f5f7f9 (text #373c42, 10.36:1)
+ * - ADJUSTED FOR WCAG AA CONTRAST:
+ *     Hero subtitle highlight: #187a6b (reference sample #1e9a89 was 3.48:1; darkened to 5.20:1)
+ * - APPROXIMATION:
+ *     Font family IBM Plex Sans Arabic (free, SIL OFL), spacing/shadow/radius scales.
+ */
+@theme {
+  /* ========================================================================
+   * 1. Breakpoints (mobile-first, RTL-safe logical spacing)
+   * ======================================================================== */
+  --breakpoint-sm: 40rem;  /* 640px */
+  --breakpoint-md: 48rem;  /* 768px */
+  --breakpoint-lg: 64rem;  /* 1024px */
+  --breakpoint-xl: 80rem;  /* 1280px */
+  --breakpoint-2xl: 90rem; /* 1440px */
+
+  /* ========================================================================
+   * 2. Colors — Verified from reference screenshot + Fahad logo
+   * ======================================================================== */
+  /* Canvas & surfaces */
+  --color-canvas: #ffffff;
+  --color-surface: #f5f7f9;
+  --color-surface-muted: #edf2f0;
+  --color-surface-elevated: #ffffff;
+  --color-surface-dark: #0d1c08;
+  --color-surface-dark-elevated: #173026;
+
+  /* Ink / Typography */
+  --color-ink: #111b17;
+  --color-ink-secondary: #373c42;
+  --color-ink-muted: #55645e;
+  --color-ink-subtle: #697872;
+  --color-ink-inverse: #ffffff;
+  --color-ink-inverse-muted: #e6f2ee;
+
+  /* Borders & Hairlines */
+  --color-border: #dce4e0;
+  --color-border-strong: #becbc5;
+  --color-border-subtle: #edf2f0;
+  --color-border-dark: #195e4c;
+
+  /* Primary Brand — Verified reference deep green */
+  --color-brand-primary: #217660;
+  --color-brand-primary-hover: #1b6350;
+  --color-brand-primary-active: #155142;
+  --color-brand-primary-soft: #e6f2ee;
+  --color-brand-secondary: #248069;
+  --color-brand-secondary-hover: #1c6653;
+  --color-brand-highlight: #187a6b;
+  --color-brand-contrast: #ffffff;
+
+  /* Brand Identity — Verified from supplied Fahad Travel logo PNG */
+  --color-brand-black: #000000;
+  --color-brand-gold: #c8ab6f;
+  --color-brand-gold-hover: #b69758;
+  --color-brand-gold-soft: #f7f2e6;
+  --color-brand-gold-ink: #7a6128;
+
+  /* Header dark pill CTA — Verified from reference screenshot */
+  --color-header-pill: #0d1c08;
+  --color-header-pill-hover: #1c3114;
+
+  /* Floating WhatsApp & Semantic States */
+  --color-whatsapp: #0f7a3f;
+  --color-whatsapp-hover: #0b6132;
+  --color-whatsapp-float: #2db742;
+  --color-whatsapp-float-hover: #259e38;
+  --color-whatsapp-label-bg: #f5f7f9;
+  --color-whatsapp-label-ink: #373c42;
+  --color-success: #166534;
+  --color-success-soft: #ecfdf3;
+  --color-warning: #8a5a00;
+  --color-warning-soft: #fef9ec;
+  --color-danger: #9f1239;
+  --color-danger-soft: #fff1f2;
+
+  /* Focus Ring */
+  --color-focus: #248069;
+
+  /* ========================================================================
+   * 3. Typography — IBM Plex Sans Arabic (free SIL OFL) + Western numerals
+   * ======================================================================== */
+  --font-sans: "IBM Plex Sans Arabic", system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+  --font-display: "IBM Plex Sans Arabic", system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+
+  /* Fluid typography matched to hero proportions in reference screenshot */
+  --text-display: clamp(2.5rem, 4.6vw + 0.75rem, 4.75rem);      /* 40px -> 76px */
+  --text-display--line-height: 1.2;
+  --text-section: clamp(1.625rem, 2vw + 1rem, 2.5rem);
+  --text-section--line-height: 1.28;
+  --text-subsection: clamp(1.25rem, 1.1vw + 0.9rem, 1.625rem);
+  --text-subsection--line-height: 1.35;
+  --text-card: 1.125rem;
+  --text-card--line-height: 1.45;
+  --text-body-lg: clamp(1.0625rem, 0.7vw + 0.85rem, 1.375rem);
+  --text-body-lg--line-height: 1.65;
+  --text-body: 0.9375rem;
+  --text-body--line-height: 1.65;
+  --text-label: 0.9375rem;                                      /* 15px crisp nav links */
+  --text-label--line-height: 1.45;
+  --text-caption: 0.8125rem;
+  --text-caption--line-height: 1.5;
+  --text-micro: 0.75rem;
+  --text-micro--line-height: 1.4;
+
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  /* ========================================================================
+   * 4. Spacing & Container Widths
+   * ======================================================================== */
+  --container-narrow: 45rem;
+  --container-content: 80rem;
+  --container-wide: 90rem;
+  --container-header: 112rem; /* matches ~1792px wide desktop header span */
+
+  --spacing-header-height: 4.5625rem; /* 73px measured from reference */
+
+  /* ========================================================================
+   * 5. Border Radii
+   * ======================================================================== */
+  --radius-control: 0.75rem;
+  --radius-media: 0.875rem;
+  --radius-card: 1.125rem;
+  --radius-modal: 1.5rem;
+  --radius-full: 9999px;
+
+  /* ========================================================================
+   * 6. Shadows
+   * ======================================================================== */
+  --shadow-none: 0 0 #0000;
+  --shadow-xs: 0 1px 2px rgba(13, 28, 8, 0.05);
+  --shadow-card: 0 4px 16px -4px rgba(17, 27, 23, 0.07), 0 1px 3px rgba(17, 27, 23, 0.04);
+  --shadow-card-hover: 0 14px 32px -8px rgba(17, 27, 23, 0.12), 0 4px 10px -2px rgba(17, 27, 23, 0.05);
+  --shadow-floating: 0 8px 22px -6px rgba(13, 28, 8, 0.24), 0 2px 6px -1px rgba(13, 28, 8, 0.1);
+  --shadow-modal: 0 24px 64px -12px rgba(11, 22, 18, 0.28);
+
+  /* ========================================================================
+   * 7. Motion Timing
+   * ======================================================================== */
+  --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --duration-fast: 160ms;
+  --duration-base: 260ms;
+  --duration-slow: 420ms;
+}
+
+@layer base {
+  html {
+    direction: rtl;
+    scroll-behavior: smooth;
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+    font-variant-numeric: lining-nums;
+    letter-spacing: 0;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-display);
+    color: var(--color-ink);
+    letter-spacing: 0;
+    text-wrap: balance;
+  }
+
+  [data-numeric],
+  time,
+  output,
+  .numeric-western {
+    font-variant-numeric: lining-nums tabular-nums;
+    direction: ltr;
+    unicode-bidi: isolate;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+
+  section[id],
+  [data-anchor] {
+    scroll-margin-top: 5rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+
+    .editorial-cloud-layer {
+      animation: none !important;
+      transform: translate3d(0, 0, 0) scale(1) !important;
+    }
+  }
+}
+
+/* Continuous organic ambient green cloud motion for the Brand Statement section.
+ * - Static radial gradients + static blur give silky, organic cloud edges.
+ * - Keyframes animate ONLY GPU-composited `transform` and `opacity`.
+ * - Distinct durations (12s, 14s, 17s, 21s) prevent synchronized repetition.
+ * - Under `prefers-reduced-motion: reduce`, animations pause cleanly in place. */
+@keyframes editorial-cloud-rtl {
+  0% {
+    transform: translate3d(34%, -6%, 0) scale(0.95);
+    opacity: 0.78;
+  }
+  50% {
+    transform: translate3d(-4%, 6%, 0) scale(1.12);
+    opacity: 0.98;
+  }
+  100% {
+    transform: translate3d(-38%, -4%, 0) scale(1.02);
+    opacity: 0.8;
+  }
+}
+
+@keyframes editorial-cloud-diagonal {
+  0% {
+    transform: translate3d(-30%, 24%, 0) scale(0.94);
+    opacity: 0.72;
+  }
+  50% {
+    transform: translate3d(6%, -4%, 0) scale(1.16);
+    opacity: 0.95;
+  }
+  100% {
+    transform: translate3d(32%, -22%, 0) scale(0.98);
+    opacity: 0.76;
+  }
+}
+
+@keyframes editorial-cloud-breathe {
+  0% {
+    transform: translate3d(-4%, 4%, 0) scale(0.76);
+    opacity: 0.56;
+  }
+  50% {
+    transform: translate3d(5%, -4%, 0) scale(1.28);
+    opacity: 0.96;
+  }
+  100% {
+    transform: translate3d(-2%, 2%, 0) scale(0.84);
+    opacity: 0.62;
+  }
+}
+
+@keyframes editorial-cloud-mist {
+  0% {
+    transform: translate3d(-26%, -12%, 0) scale(1);
+    opacity: 0.65;
+  }
+  50% {
+    transform: translate3d(8%, 10%, 0) scale(1.15);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate3d(26%, -8%, 0) scale(0.96);
+    opacity: 0.7;
+  }
+}
+
+.editorial-cloud-layer {
+  filter: blur(42px);
+}
+
+@media (min-width: 40rem) {
+  .editorial-cloud-layer {
+    filter: blur(68px);
+  }
+}
+
+/* Layer 1: Large brand-green glow drifting smoothly from right to left (14s) */
+.editorial-cloud-a {
+  background: radial-gradient(
+    ellipse 62% 54% at 50% 50%,
+    rgba(33, 118, 96, 0.44) 0%,
+    rgba(36, 128, 105, 0.25) 42%,
+    rgba(230, 242, 238, 0.1) 68%,
+    transparent 82%
+  );
+  animation: editorial-cloud-rtl 14s ease-in-out infinite alternate;
+}
+
+/* Layer 2: Soft teal-emerald glow gliding diagonally in the opposite direction (17s) */
+.editorial-cloud-b {
+  background: radial-gradient(
+    ellipse 58% 60% at 50% 50%,
+    rgba(24, 122, 107, 0.4) 0%,
+    rgba(33, 118, 96, 0.21) 46%,
+    rgba(230, 242, 238, 0.08) 70%,
+    transparent 84%
+  );
+  animation: editorial-cloud-diagonal 17s ease-in-out infinite alternate;
+}
+
+/* Layer 3: Diffuse pale-emerald glow slowly expanding and contracting (12s) */
+.editorial-cloud-c {
+  background: radial-gradient(
+    ellipse 60% 56% at 50% 50%,
+    rgba(66, 158, 132, 0.36) 0%,
+    rgba(182, 224, 209, 0.34) 44%,
+    transparent 78%
+  );
+  animation: editorial-cloud-breathe 12s ease-in-out infinite alternate;
+}
+
+/* Layer 4: Luminous soft white mist veil weaving between green clouds (21s, sm+) */
+.editorial-cloud-d {
+  background: radial-gradient(
+    ellipse 54% 58% at 50% 50%,
+    rgba(255, 255, 255, 0.88) 0%,
+    rgba(245, 250, 248, 0.56) 46%,
+    transparent 78%
+  );
+  animation: editorial-cloud-mist 21s ease-in-out infinite alternate;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .editorial-cloud-layer {
+    animation: none;
+    transform: translate3d(0, 0, 0) scale(1);
+    will-change: auto;
+  }
+}

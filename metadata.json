@@ -1,0 +1,8 @@
+{
+  "name": "Fahad Travel 2",
+  "description": "موقع رحلات فهد للسفر والسياحة — واجهة عربية باتجاه RTL.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
