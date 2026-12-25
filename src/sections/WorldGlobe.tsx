@@ -2,19 +2,18 @@ import { motion, useReducedMotion } from 'framer-motion';
 import { WORLD_GLOBE_CONTENT } from '@/src/data/siteContent';
 import { MOTION_EASE, MOTION_VIEWPORT } from '@/src/styles';
 
-const GLOBE_VIEW_BOX = '0 0 200 200';
-const GLOBE_CX = 100;
-const GLOBE_CY = 100;
-const GLOBE_R = 70;
+const GLOBE_VIEW_BOX = '0 0 100 100';
+const GLOBE_CX = 50;
+const GLOBE_CY = 50;
+const GLOBE_R = 40;
 
 const GLOBE_PATHS = [
+  // 1. Outer circular outline
   `M${GLOBE_CX},${GLOBE_CY - GLOBE_R}A${GLOBE_R},${GLOBE_R} 0 1,1 ${GLOBE_CX},${GLOBE_CY + GLOBE_R}A${GLOBE_R},${GLOBE_R} 0 1,1 ${GLOBE_CX},${GLOBE_CY - GLOBE_R}`,
-  `M${GLOBE_CX - GLOBE_R},${GLOBE_CY}C${GLOBE_CX - GLOBE_R},${GLOBE_CY + 40} ${GLOBE_CX + GLOBE_R},${GLOBE_CY + 40} ${GLOBE_CX + GLOBE_R},${GLOBE_CY}C${GLOBE_CX + GLOBE_R},${GLOBE_CY - 40} ${GLOBE_CX - GLOBE_R},${GLOBE_CY - 40} ${GLOBE_CX - GLOBE_R},${GLOBE_CY}`,
-  `M${GLOBE_CX},${GLOBE_CY - GLOBE_R}C${GLOBE_CX + 40},${GLOBE_CY - GLOBE_R} ${GLOBE_CX + 40},${GLOBE_CY + GLOBE_R} ${GLOBE_CX},${GLOBE_CY + GLOBE_R}C${GLOBE_CX - 40},${GLOBE_CY + GLOBE_R} ${GLOBE_CX - 40},${GLOBE_CY - GLOBE_R} ${GLOBE_CX},${GLOBE_CY - GLOBE_R}`,
-  `M${GLOBE_CX - 45},${GLOBE_CY - 25}C${GLOBE_CX - 15},${GLOBE_CY} ${GLOBE_CX + 15},${GLOBE_CY} ${GLOBE_CX + 45},${GLOBE_CY + 25}C${GLOBE_CX + 65},${GLOBE_CY + 45} ${GLOBE_CX + 45},${GLOBE_CY + 65} ${GLOBE_CX},${GLOBE_CY + 65}`,
-  `M${GLOBE_CX + 45},${GLOBE_CY - 25}C${GLOBE_CX + 15},${GLOBE_CY} ${GLOBE_CX - 15},${GLOBE_CY} ${GLOBE_CX - 45},${GLOBE_CY + 25}C${GLOBE_CX - 65},${GLOBE_CY + 45} ${GLOBE_CX - 45},${GLOBE_CY + 65} ${GLOBE_CX},${GLOBE_CY + 65}`,
-  `M${GLOBE_CX - 35},${GLOBE_CY - 15}C${GLOBE_CX - 25},${GLOBE_CY - 25} ${GLOBE_CX - 15},${GLOBE_CY - 15} ${GLOBE_CX - 20},${GLOBE_CY - 5}`,
-  `M${GLOBE_CX + 25},${GLOBE_CY + 15}C${GLOBE_CX + 35},${GLOBE_CY + 25} ${GLOBE_CX + 25},${GLOBE_CY + 35} ${GLOBE_CX + 15},${GLOBE_CY + 45}`,
+  // 2. Vertical meridian — clean curved line through center
+  `M${GLOBE_CX},${GLOBE_CY - GLOBE_R}C${GLOBE_CX + 12},${GLOBE_CY - GLOBE_R} ${GLOBE_CX + 12},${GLOBE_CY + GLOBE_R} ${GLOBE_CX},${GLOBE_CY + GLOBE_R}C${GLOBE_CX - 12},${GLOBE_CY + GLOBE_R} ${GLOBE_CX - 12},${GLOBE_CY - GLOBE_R} ${GLOBE_CX},${GLOBE_CY - GLOBE_R}`,
+  // 3. Horizontal latitude line — clean curved line through center
+  `M${GLOBE_CX - GLOBE_R},${GLOBE_CY}C${GLOBE_CX - GLOBE_R},${GLOBE_CY + 12} ${GLOBE_CX + GLOBE_R},${GLOBE_CY + 12} ${GLOBE_CX + GLOBE_R},${GLOBE_CY}C${GLOBE_CX + GLOBE_R},${GLOBE_CY - 12} ${GLOBE_CX - GLOBE_R},${GLOBE_CY - 12} ${GLOBE_CX - GLOBE_R},${GLOBE_CY}`,
 ];
 
 const GLOBE_VARIANTS = {
@@ -33,7 +32,7 @@ export function WorldGlobe() {
     >
       <div className="mx-auto w-full max-w-(--container-wide) px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col items-center justify-center text-center">
-          <div className="mx-auto w-48 h-48 sm:w-64 sm:h-64 lg:w-80 lg:h-80">
+          <div className="mx-auto w-[44px] h-[44px] lg:w-[52px] lg:h-[52px]">
             <svg
               viewBox={GLOBE_VIEW_BOX}
               className="w-full h-full"
@@ -57,8 +56,8 @@ export function WorldGlobe() {
                         whileInView: 'visible',
                         viewport: MOTION_VIEWPORT,
                         transition: {
-                          duration: 1.6,
-                          delay: index * 0.12,
+                          duration: 1.0,
+                          delay: [0, 0.25, 0.5][index] ?? 0,
                           ease: MOTION_EASE.standard,
                         },
                       }

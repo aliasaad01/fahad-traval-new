@@ -6,6 +6,7 @@ import {
   FeaturedBenefits,
   Hero,
   PackageListing,
+  PackageSlider,
   WorldGlobe,
 } from "@/src/sections";
 import { SITE_CONFIG } from "@/src/data/siteContent";
@@ -53,7 +54,8 @@ export default function App() {
           onSelectPackage={handleSelectPackage}
         />
         <BrandStatement />
-        {/* <WorldGlobe /> */}
+        <WorldGlobe />
+        <PackageSlider onSelectPackage={handleSelectPackage} />
       </main>
       <FloatingWhatsApp />
       <PackageDetailsModal
