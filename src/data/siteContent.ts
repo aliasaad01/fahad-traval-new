@@ -14,14 +14,12 @@ export const OFFICIAL_BRAND_NAME_AR = "الفهد للسياحة" as const;
 
 /**
  * Centralized site-level configuration for Al-Fahad Tourism (الفهد للسياحة).
- * Contact WhatsApp values stay null until verified locally by the project owner.
- * Do not add invented claims, phone numbers, addresses, or social URLs.
  */
 export const SITE_CONFIG: SiteConfig = {
   brand: {
     nameEn: "Al-Fahad Tourism",
     nameAr: OFFICIAL_BRAND_NAME_AR,
-    logoPath: "/assets/aistudio/favicon_15bf2e85.png",
+    logoPath: "/assets/brand/al-fahad-logo.JPG",
     logoAltAr: `شعار ${OFFICIAL_BRAND_NAME_AR}`,
   },
   lang: "ar",
@@ -159,7 +157,7 @@ export const FEATURED_BENEFITS_CONTENT: FeaturedBenefitsContent = {
 };
 
 /**
- * Centralized copy for the Package Listing section (search, country filters, cards, empty & dev preview states).
+ * Centralized copy for the Package Listing section.
  */
 export const PACKAGE_LISTING_CONTENT: PackageListingContent = {
   headingPrefixAr: "باقات وعروض",
@@ -211,7 +209,6 @@ export const PACKAGE_MODAL_COPY = {
 
 /**
  * Centralized copy for the Animated Editorial Brand Statement section.
- * Preserve exact wording of all three approved Arabic phrases.
  */
 export const BRAND_STATEMENT_CONTENT: BrandStatementContent = {
   ariaLabelAr: `قيم ${SITE_CONFIG.brand.nameAr}`,
@@ -220,15 +217,11 @@ export const BRAND_STATEMENT_CONTENT: BrandStatementContent = {
 
 /**
  * Centralized Arabic copy for the World Globe visual section.
- * Original copy written for Al-Fahad Tourism — not reproduced from any reference text.
+ * Background identity: blue and white.
  */
 export const WORLD_GLOBE_CONTENT = {
-  /** Accessible label for the decorative globe illustration */
   ariaLabelAr: "استكشاف الوجهات العالمية مع الفهد للسياحة",
-  /** Main headline displayed prominently in white over the deep green background */
   headlineAr: "وجهات العالم أقرب مع الفهد للسياحة",
-  /** Supporting line below the headline */
   supportingLineAr: "رحلتك تبدأ من اختيار الوجهة، ونحن نهتم بتفاصيلها",
-  /** Secondary line below the supporting line */
   secondaryLineAr: "من تذاكر الطيران إلى الإقامة والتنقلات",
 } as const;

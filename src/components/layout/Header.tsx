@@ -8,6 +8,7 @@ import { BUTTON_VARIANTS, CONTAINER_STYLES, MOTION_EASE } from "@/src/styles";
 
 const DESTINATION_LINKS = getSortedDestinations().map((destination) => {
   const anchorId = getDestinationAnchorId(destination.slug);
+
   return {
     id: anchorId,
     slug: destination.slug,
@@ -19,6 +20,7 @@ const DESTINATION_LINKS = getSortedDestinations().map((destination) => {
 function scrollToSectionHref(href: `#${string}`): void {
   const id = href.slice(1);
   const target = document.getElementById(id);
+
   if (target) {
     target.scrollIntoView({ behavior: "smooth", block: "start" });
   }
@@ -50,6 +52,7 @@ export function Header() {
     };
 
     window.addEventListener("keydown", onKeyDown);
+
     return () => {
       document.body.style.overflow = previousOverflow;
       window.removeEventListener("keydown", onKeyDown);
@@ -70,6 +73,7 @@ export function Header() {
     href: `#${string}`,
   ) => {
     const target = document.getElementById(href.slice(1));
+
     setActiveId(id);
     setIsMenuOpen(false);
 
@@ -82,9 +86,11 @@ export function Header() {
   const handlePendingWhatsApp = () => {
     setIsMenuOpen(false);
     setShowPendingNotice(true);
+
     if (noticeTimerRef.current !== null) {
       window.clearTimeout(noticeTimerRef.current);
     }
+
     noticeTimerRef.current = window.setTimeout(() => {
       setShowPendingNotice(false);
     }, 5500);
@@ -92,6 +98,7 @@ export function Header() {
 
   const dismissPendingNotice = () => {
     setShowPendingNotice(false);
+
     if (noticeTimerRef.current !== null) {
       window.clearTimeout(noticeTimerRef.current);
       noticeTimerRef.current = null;
@@ -128,35 +135,33 @@ export function Header() {
   };
 
   return (
-    <header className="sticky top-0 z-20 w-full bg-canvas">
+    <header className="sticky top-0 z-20 w-full border-b border-border-subtle bg-canvas">
       <div
-        className={`${CONTAINER_STYLES.header} flex h-16 items-center justify-between gap-3 sm:gap-4 lg:h-[73px] lg:gap-4 lg:px-5 xl:gap-6 xl:px-8 2xl:px-10`}
+        className={`${CONTAINER_STYLES.header} flex h-16 items-center justify-between gap-3 sm:gap-4 lg:h-[88px] lg:gap-4 lg:px-5 xl:gap-6 xl:px-8 2xl:px-10`}
       >
-        {/* Far Right (RTL Start): Supplied Al-Fahad Tourism Logo & Wordmark */}
+        {/* Logo */}
         <a
           href={`#${SECTION_IDS.hero}`}
           onClick={(e) => handleNavClick(e, null, `#${SECTION_IDS.hero}`)}
           className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus xl:gap-2.5"
         >
           <img
-            src={SITE_CONFIG.brand.logoPath}
+            src="/assets/brand/al-fahad-logo.JPG"
             alt={SITE_CONFIG.brand.logoAltAr}
-            width={44}
-            height={44}
-            className="h-9 w-9 shrink-0 rounded-full object-contain xl:h-10 xl:w-10 2xl:h-11 2xl:w-11"
+            width={190}
+            height={66}
+            className="h-12 w-auto max-w-[155px] shrink-0 object-contain sm:h-14 sm:max-w-[180px] lg:h-16 lg:max-w-[210px]"
           />
-          <span className="font-display text-[15px] font-bold text-brand-secondary xl:text-base 2xl:text-lg">
-            {SITE_CONFIG.brand.nameAr}
-          </span>
         </a>
 
-        {/* Middle: All 9 approved destination links in ONE horizontal row (lg+) */}
+        {/* Desktop Navigation */}
         <nav
           aria-label={HEADER_COPY.navAriaLabel}
           className="hidden min-w-0 items-center justify-center lg:flex lg:gap-3.5 xl:gap-5 2xl:gap-7"
         >
           {DESTINATION_LINKS.map((link) => {
             const isActive = activeId === link.id;
+
             return (
               <a
                 key={link.id}
@@ -165,8 +170,8 @@ export function Header() {
                 aria-current={isActive ? "true" : undefined}
                 className={`relative inline-flex shrink-0 items-center whitespace-nowrap border-b-2 py-1.5 font-semibold text-brand-secondary transition-colors duration-[var(--duration-fast)] ease-[var(--ease-standard)] hover:text-brand-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus lg:text-[13px] xl:text-[14px] 2xl:text-[15px] ${
                   isActive
-                    ? "border-brand-secondary text-brand-primary"
-                    : "border-transparent hover:border-brand-secondary/50"
+                    ? "border-brand-primary text-brand-primary"
+                    : "border-transparent hover:border-brand-primary/50"
                 }`}
               >
                 {link.labelAr}
@@ -175,7 +180,7 @@ export function Header() {
           })}
         </nav>
 
-        {/* Far Left (RTL End): Rounded green contact button + mobile menu toggle (< lg) */}
+        {/* Contact & Mobile Menu */}
         <div className="flex shrink-0 items-center gap-2">
           <div className="hidden lg:block">{renderContactAction()}</div>
 
@@ -201,7 +206,7 @@ export function Header() {
         </div>
       </div>
 
-      {/* Inline accessible notice when WhatsApp contact is not yet verified */}
+      {/* WhatsApp Notice */}
       <AnimatePresence initial={false}>
         {showPendingNotice && (
           <motion.div
@@ -220,6 +225,7 @@ export function Header() {
               <p className="m-0 font-medium">
                 {HEADER_COPY.whatsappPendingMessage}
               </p>
+
               <button
                 type="button"
                 onClick={dismissPendingNotice}
@@ -233,7 +239,7 @@ export function Header() {
         )}
       </AnimatePresence>
 
-      {/* Mobile & narrow tablet drawer listing all 9 destinations */}
+      {/* Mobile Navigation */}
       <AnimatePresence>
         {isMenuOpen && (
           <>
@@ -250,6 +256,7 @@ export function Header() {
               transition={{ duration: 0.18 }}
               className="fixed inset-x-0 top-16 bottom-0 z-30 bg-surface-dark/40 lg:hidden"
             />
+
             <motion.nav
               id="mobile-nav-drawer"
               aria-label={HEADER_COPY.mobileMenuAriaLabel}
@@ -264,6 +271,7 @@ export function Header() {
               >
                 {DESTINATION_LINKS.map((link) => {
                   const isActive = activeId === link.id;
+
                   return (
                     <a
                       key={link.id}
@@ -280,6 +288,7 @@ export function Header() {
                     </a>
                   );
                 })}
+
                 <div className="mt-3 border-t border-border-subtle pt-4">
                   {renderContactAction(true)}
                 </div>
