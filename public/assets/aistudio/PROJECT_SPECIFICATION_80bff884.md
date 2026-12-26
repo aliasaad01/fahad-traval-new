@@ -186,7 +186,7 @@ Use the supplied `backages.txt` content as the source for the following records.
 - Duration: 7 days / 6 nights
 - Travelers: 2 adults
 - Route: طرابزون (6 ليالٍ)
-- Source description: First Joy Hotel Trabzon 4-star, Superior double sea-view room with breakfast, airport pickup/drop-off and private-transport tours.
+- Source description: İnanlar City Hotel-star, Superior double sea-view room with breakfast, airport pickup/drop-off and private-transport tours.
 - Price: not supplied; omit until confirmed.
 
 ### Sri Lanka
