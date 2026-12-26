@@ -1,10 +1,10 @@
 @import "tailwindcss";
 
 /**
- * Fahad Travel — Centralized Visual Design System (Tailwind CSS v4)
+ * Al-Fahad Tourism — Centralized Visual Design System (Tailwind CSS v4)
  *
  * Verification status:
- * - VERIFIED from supplied Fahad Travel logo (public/assets/aistudio/favicon_15bf2e85.png):
+ * - VERIFIED from supplied Al-Fahad Tourism logo (public/assets/aistudio/favicon_15bf2e85.png):
  *     --color-brand-black: #000000
  *     --color-brand-gold:  #c8ab6f (dominant range #c6ae66–#c9ad6e)
  * - VERIFIED from supplied reference screenshot (public/assets/aistudio/image_5d86b75b.png):
@@ -23,10 +23,10 @@
   /* ========================================================================
    * 1. Breakpoints (mobile-first, RTL-safe logical spacing)
    * ======================================================================== */
-  --breakpoint-sm: 40rem;  /* 640px */
-  --breakpoint-md: 48rem;  /* 768px */
-  --breakpoint-lg: 64rem;  /* 1024px */
-  --breakpoint-xl: 80rem;  /* 1280px */
+  --breakpoint-sm: 40rem; /* 640px */
+  --breakpoint-md: 48rem; /* 768px */
+  --breakpoint-lg: 64rem; /* 1024px */
+  --breakpoint-xl: 80rem; /* 1280px */
   --breakpoint-2xl: 90rem; /* 1440px */
 
   /* ========================================================================
@@ -64,7 +64,7 @@
   --color-brand-highlight: #187a6b;
   --color-brand-contrast: #ffffff;
 
-  /* Brand Identity — Verified from supplied Fahad Travel logo PNG */
+  /* Brand Identity — Verified from supplied Al-Fahad Tourism logo PNG */
   --color-brand-black: #000000;
   --color-brand-gold: #c8ab6f;
   --color-brand-gold-hover: #b69758;
@@ -95,11 +95,15 @@
   /* ========================================================================
    * 3. Typography — IBM Plex Sans Arabic (free SIL OFL) + Western numerals
    * ======================================================================== */
-  --font-sans: "IBM Plex Sans Arabic", system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
-  --font-display: "IBM Plex Sans Arabic", system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+  --font-sans:
+    "IBM Plex Sans Arabic", system-ui, -apple-system, "Segoe UI", Tahoma, Arial,
+    sans-serif;
+  --font-display:
+    "IBM Plex Sans Arabic", system-ui, -apple-system, "Segoe UI", Tahoma, Arial,
+    sans-serif;
 
   /* Fluid typography matched to hero proportions in reference screenshot */
-  --text-display: clamp(2.5rem, 4.6vw + 0.75rem, 4.75rem);      /* 40px -> 76px */
+  --text-display: clamp(2.5rem, 4.6vw + 0.75rem, 4.75rem); /* 40px -> 76px */
   --text-display--line-height: 1.2;
   --text-section: clamp(1.625rem, 2vw + 1rem, 2.5rem);
   --text-section--line-height: 1.28;
@@ -111,7 +115,7 @@
   --text-body-lg--line-height: 1.65;
   --text-body: 0.9375rem;
   --text-body--line-height: 1.65;
-  --text-label: 0.9375rem;                                      /* 15px crisp nav links */
+  --text-label: 0.9375rem; /* 15px crisp nav links */
   --text-label--line-height: 1.45;
   --text-caption: 0.8125rem;
   --text-caption--line-height: 1.5;
@@ -147,9 +151,13 @@
    * ======================================================================== */
   --shadow-none: 0 0 #0000;
   --shadow-xs: 0 1px 2px rgba(13, 28, 8, 0.05);
-  --shadow-card: 0 4px 16px -4px rgba(17, 27, 23, 0.07), 0 1px 3px rgba(17, 27, 23, 0.04);
-  --shadow-card-hover: 0 14px 32px -8px rgba(17, 27, 23, 0.12), 0 4px 10px -2px rgba(17, 27, 23, 0.05);
-  --shadow-floating: 0 8px 22px -6px rgba(13, 28, 8, 0.24), 0 2px 6px -1px rgba(13, 28, 8, 0.1);
+  --shadow-card:
+    0 4px 16px -4px rgba(17, 27, 23, 0.07), 0 1px 3px rgba(17, 27, 23, 0.04);
+  --shadow-card-hover:
+    0 14px 32px -8px rgba(17, 27, 23, 0.12),
+    0 4px 10px -2px rgba(17, 27, 23, 0.05);
+  --shadow-floating:
+    0 8px 22px -6px rgba(13, 28, 8, 0.24), 0 2px 6px -1px rgba(13, 28, 8, 0.1);
   --shadow-modal: 0 24px 64px -12px rgba(11, 22, 18, 0.28);
 
   /* ========================================================================

@@ -1,11 +1,11 @@
-# Fahad Travel (رحلات فهد) — Development Standards
+# Al-Fahad Tourism (الفهد للسياحة) — Development Standards
 
 Permanent engineering and design standards for all homepage sections, components, and future implementation phases.
 
 ## 1. Official Brand Naming
 
-- **Official Arabic Brand Name:** `رحلات فهد`
-- **English Brand Identity:** `Fahad Travel`
+- **Official Arabic Brand Name:** `الفهد للسياحة`
+- **English Brand Identity:** `Al-Fahad Tourism`
 - **Single Source of Truth:** Always import `SITE_CONFIG.brand.nameAr`, `OFFICIAL_BRAND_NAME_AR`, or `FOOTER_BRAND_CONFIG` from `src/data/siteContent.ts` (re-exported via `src/data/index.ts`).
 - Do **not** hardcode brand-name strings or alternate Arabic variations (such as `فهد ترافل`) in visible UI, components, SEO metadata, or copy.
 - Keep the supplied logo image (`/assets/aistudio/favicon_15bf2e85.png`), domain, project folder, package IDs, and technical identifiers unchanged.
@@ -24,14 +24,14 @@ Every new section, layout, and component must be authored mobile-first:
 
 Verify every new section and change across all six baseline widths in this order:
 
-| Viewport | Width | Focus |
-| --- | --- | --- |
-| Small mobile | `360px` | Tightest layout, text wrapping, zero overflow |
-| Standard mobile | `390px` | Balanced spacing, readable Arabic copy, CTA sizing |
-| Tablet | `768px` | Progressive grid/spacing upgrades |
-| Laptop / tablet landscape | `1024px` | Desktop header row, horizontal proportions |
-| Desktop | `1440px` | Comfortable max-widths, visual rhythm |
-| Large desktop | `1792px` | Header span and centered content balance |
+| Viewport                  | Width    | Focus                                              |
+| ------------------------- | -------- | -------------------------------------------------- |
+| Small mobile              | `360px`  | Tightest layout, text wrapping, zero overflow      |
+| Standard mobile           | `390px`  | Balanced spacing, readable Arabic copy, CTA sizing |
+| Tablet                    | `768px`  | Progressive grid/spacing upgrades                  |
+| Laptop / tablet landscape | `1024px` | Desktop header row, horizontal proportions         |
+| Desktop                   | `1440px` | Comfortable max-widths, visual rhythm              |
+| Large desktop             | `1792px` | Header span and centered content balance           |
 
 ### Responsive & RTL Quality Requirements
 

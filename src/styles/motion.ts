@@ -1,7 +1,7 @@
-import type { Transition, Variants } from 'framer-motion';
+import type { Transition, Variants } from "framer-motion";
 
 /**
- * Fahad Travel — Restrained Motion System
+ * Al-Fahad Tourism — Restrained Motion System
  *
  * Guidelines:
  * - Animate compositor-only properties (`transform`, `opacity`) — never width/height/top/left.
@@ -47,7 +47,7 @@ export const MOTION_TRANSITION = {
 
 export const MOTION_VIEWPORT = {
   once: true,
-  amount: 'some',
+  amount: "some",
 } as const;
 
 export const FADE_IN_VARIANTS: Variants = {

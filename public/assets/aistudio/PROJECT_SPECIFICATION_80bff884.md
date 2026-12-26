@@ -1,27 +1,28 @@
-# FAHAD TRAVEL — PROJECT SPECIFICATION
+# Al-Fahad Tourism — PROJECT SPECIFICATION
+
 **Version:** 1.0  
 **Status:** Approved project baseline — implementation may begin  
-**Project type:** Frontend-only redesign of the Fahad Travel homepage
+**Project type:** Frontend-only redesign of the Al-Fahad Tourism homepage
 
 ---
 
 ## 1. Project goal
 
-Build a new, independent frontend for **Fahad Travel** from an empty project folder. The visual reference is the supplied Traveliun website capture/videos. Recreate the approved homepage structure, visual language, components and interactions as closely as practical, while using Fahad Travel branding and newly selected content/assets.
+Build a new, independent frontend for **Al-Fahad Tourism** from an empty project folder. The visual reference is the supplied Traveliun website capture/videos. Recreate the approved homepage structure, visual language, components and interactions as closely as practical, while using Al-Fahad Tourism branding and newly selected content/assets.
 
 This is **not** a migration of the old website's content or images.
 
 ### Source-of-truth rules
 
-| Concern | Source |
-|---|---|
-| Visual layout, sections and interaction patterns | Supplied Traveliun screenshot and videos |
-| Brand name and existing logo | Fahad Travel |
-| Website copy | New Fahad Travel copy; do not copy old-site copy |
-| Destination/package data | The package text file supplied in this conversation, filtered to approved countries |
-| Destination and package imagery | New images relevant to the specific destination/package |
-| Technical SEO/tracking requirements | Existing-site technical audit information, subject to verification before launch |
-| Missing details | Leave blank/omit or mark as pending; never invent real prices or claims |
+| Concern                                          | Source                                                                              |
+| ------------------------------------------------ | ----------------------------------------------------------------------------------- |
+| Visual layout, sections and interaction patterns | Supplied Traveliun screenshot and videos                                            |
+| Brand name and existing logo                     | Al-Fahad Tourism                                                                    |
+| Website copy                                     | New Al-Fahad Tourism copy; do not copy old-site copy                                |
+| Destination/package data                         | The package text file supplied in this conversation, filtered to approved countries |
+| Destination and package imagery                  | New images relevant to the specific destination/package                             |
+| Technical SEO/tracking requirements              | Existing-site technical audit information, subject to verification before launch    |
+| Missing details                                  | Leave blank/omit or mark as pending; never invent real prices or claims             |
 
 The user confirmed authorization to use the reference design/assets. Use only assets actually covered by that authorization. Do not assume third-party photos, fonts, logos or source code are included in that permission unless confirmed.
 
@@ -29,8 +30,8 @@ The user confirmed authorization to use the reference design/assets. Use only as
 
 ## 2. Confirmed product decisions
 
-- Brand: **Fahad Travel**.
-- Use the existing Fahad Travel logo.
+- Brand: **Al-Fahad Tourism**.
+- Use the existing Al-Fahad Tourism logo.
 - Build in a **new folder from scratch**. Do not modify, move, overwrite or deploy the old project.
 - Scope: **one homepage only**. No separate destination or package routes in this phase.
 - Language: Arabic only; page direction `rtl`.
@@ -58,13 +59,14 @@ The user confirmed authorization to use the reference design/assets. Use only as
 ## 3. Scope and non-goals
 
 ### In scope
+
 - Single-page Arabic RTL homepage.
 - Header/navigation and section anchors.
 - Hero area.
 - Package discovery section with search and country filter.
 - Package cards.
 - Package details modal with a gallery and WhatsApp CTA.
-- Services/about/destination/experience/testimonial/contact/footer sections as evidenced in the supplied reference, using original Fahad Travel copy and approved assets.
+- Services/about/destination/experience/testimonial/contact/footer sections as evidenced in the supplied reference, using original Al-Fahad Tourism copy and approved assets.
 - Destination imagery and package-specific imagery.
 - Smooth motion and a continuously moving horizontal package slider.
 - Responsive desktop/tablet/mobile layouts.
@@ -72,6 +74,7 @@ The user confirmed authorization to use the reference design/assets. Use only as
 - Frontend deployment preparation for Vercel.
 
 ### Out of scope
+
 - Backend, database, CMS, authentication, user accounts or booking engine.
 - Payment processing.
 - Live availability, dynamic price feeds or inventory.
@@ -86,15 +89,15 @@ The user confirmed authorization to use the reference design/assets. Use only as
 Treat this as the working section map. During implementation, compare each section against the supplied reference footage and refine dimensions/order where the footage provides clearer evidence. Do not invent extra major sections.
 
 1. **Header**
-   - Existing Fahad Travel logo.
+   - Existing Al-Fahad Tourism logo.
    - Arabic RTL navigation links to homepage sections.
    - Clear primary WhatsApp action if present in the reference design.
    - Sticky behavior only if verified from the reference; if implemented, ensure it does not cover anchor targets.
    - Mobile menu with keyboard and touch support.
 
 2. **Hero**
-   - Large, visually prominent travel image/background selected for Fahad Travel.
-   - Arabic headline and supporting copy written for Fahad Travel.
+   - Large, visually prominent travel image/background selected for Al-Fahad Tourism.
+   - Arabic headline and supporting copy written for Al-Fahad Tourism.
    - Primary CTA scrolls to package discovery or opens WhatsApp, according to its label.
    - Text must remain readable over imagery.
 
@@ -105,10 +108,10 @@ Treat this as the working section map. During implementation, compare each secti
    - WhatsApp CTA can be provided where appropriate.
 
 4. **Services**
-   - Present only services Fahad Travel confirms it provides. Avoid copying claims from the reference business.
+   - Present only services Al-Fahad Tourism confirms it provides. Avoid copying claims from the reference business.
    - If exact service list is not yet supplied, use neutral editable content placeholders in the data layer, not invented factual claims.
 
-5. **About Fahad Travel**
+5. **About Al-Fahad Tourism**
    - New copy only. Do not reuse the old site's paragraphs or story.
    - Company history, years, customer counts and guarantees must remain omitted until verified.
 
@@ -151,6 +154,7 @@ Treat this as the working section map. During implementation, compare each secti
 Use the supplied `backages.txt` content as the source for the following records. Preserve source facts and route spelling; do not infer missing data.
 
 ### Georgia
+
 - Title: عرض جورجيا (تبليسي – باكورياني – باتومي – تبليسي)
 - Duration: 7 days / 6 nights
 - Travelers: 2 adults
@@ -159,6 +163,7 @@ Use the supplied `backages.txt` content as the source for the following records.
 - Price: not supplied in the readable source; omit until confirmed.
 
 ### Azerbaijan
+
 - Title: عرض أذربيجان (باكو – قوبا)
 - Duration: 7 days / 6 nights
 - Travelers: 2 adults
@@ -167,6 +172,7 @@ Use the supplied `backages.txt` content as the source for the following records.
 - Price: not supplied; omit until confirmed.
 
 ### Turkey — Istanbul
+
 - Title: عرض تركيا (إسطنبول)
 - Duration: 7 days / 6 nights
 - Travelers: 2 adults
@@ -175,6 +181,7 @@ Use the supplied `backages.txt` content as the source for the following records.
 - Price: not supplied; omit until confirmed.
 
 ### Turkey — Trabzon
+
 - Title: عرض تركيا (الشمال التركي)
 - Duration: 7 days / 6 nights
 - Travelers: 2 adults
@@ -183,6 +190,7 @@ Use the supplied `backages.txt` content as the source for the following records.
 - Price: not supplied; omit until confirmed.
 
 ### Sri Lanka
+
 - Title: عرض سريلانكا (نيغومبو – كاندي – بنتوتة – كولومبو)
 - Duration: 8 days / 7 nights
 - Travelers: 2 adults
@@ -191,6 +199,7 @@ Use the supplied `backages.txt` content as the source for the following records.
 - Price: not supplied; omit until confirmed.
 
 ### Thailand
+
 - Title: عرض تايلاند (بوكيت)
 - Duration: 8 days / 7 nights
 - Travelers: 2 adults
@@ -200,10 +209,13 @@ Use the supplied `backages.txt` content as the source for the following records.
 - Price: not supplied; omit until confirmed.
 
 ### Destinations without initial package records
+
 Maldives, Russia, Bosnia and Mauritius have no matching package in the supplied text. They may appear as destination cards, but do not create fake package cards or package details for them. User can add package data later.
 
 ### Package data model
+
 Create a typed, centralized model (e.g. `src/data/packages.ts`) with fields such as:
+
 - `id`, `slug`, `title`, `countryId`, `countryNameAr`
 - `durationDays`, `durationNights`, `travelerCount`
 - `priceAmount` optional/null, `currency`
@@ -212,7 +224,7 @@ Create a typed, centralized model (e.g. `src/data/packages.ts`) with fields such
 - `cardImage`, `galleryImages`
 - `isFeatured`, `isPublished`
 - `dataStatus` (`confirmed` / `needs-review`)
-Do not show empty labels or empty sections in UI. Keep all image paths local and easy to replace.
+  Do not show empty labels or empty sections in UI. Keep all image paths local and easy to replace.
 
 ---
 
@@ -252,6 +264,7 @@ Do not show empty labels or empty sections in UI. Keep all image paths local and
 Use the reference videos/screenshots as the visual authority. The recorded reference has a green-led palette, white/light surfaces, Arabic typography, travel photography, offer cards and multiple content sections. Do not claim exact hex values or font family until measured from the reference or chosen during implementation.
 
 ### Visual requirements
+
 - Arabic-first RTL layout.
 - High-quality destination imagery with consistent crops.
 - Consistent spacing, card radii, shadows and button styles.
@@ -260,6 +273,7 @@ Use the reference videos/screenshots as the visual authority. The recorded refer
 - Keep the logo proportions intact.
 
 ### Motion requirements
+
 - Subtle hero text/CTA entrance.
 - Scroll reveal for sections (not every tiny element).
 - Gentle card hover lift and image zoom.
@@ -274,13 +288,16 @@ Use the reference videos/screenshots as the visual authority. The recorded refer
 ## 9. Technical implementation
 
 ### New project
+
 - Create a completely new project directory, separate from the old repository.
 - Do not copy old content/images or reuse old project source files.
 - Reuse only verified technical identifiers/configuration that must be retained, and only after confirming values with the client/account owner.
 - Keep a clean Git history and checkpoints.
 
 ### Stack baseline
+
 The prior technical audit summary in this conversation identified the existing stack as React 19, TypeScript, Vite 6, Tailwind CSS 4, Framer Motion and Lucide React. For the new project, use these only if supported by the current environment and compatible package releases; check current package compatibility rather than blindly pinning old versions.
+
 - React + TypeScript + Vite.
 - Tailwind CSS.
 - Framer Motion for restrained motion.
@@ -289,6 +306,7 @@ The prior technical audit summary in this conversation identified the existing s
 - Client-side data only; no backend/database.
 
 ### Suggested structure
+
 ```text
 fahad-travel-new/
 ├── public/
@@ -316,6 +334,7 @@ fahad-travel-new/
 ```
 
 ### Quality requirements
+
 - Semantic HTML and keyboard accessibility.
 - Responsive from small mobile to wide desktop.
 - Optimized images (prefer AVIF/WebP where practical), explicit dimensions/aspect ratios, lazy-load below-fold imagery, avoid lazy-loading the main hero/LCP image.
@@ -335,6 +354,7 @@ The old site is a technical reference only. Do not copy its textual content or i
 The previous audit summary mentioned React 19, TypeScript, Vite 6, Tailwind 4, Framer Motion and Lucide React; GTM, GA4 and TikTok Pixel; a disabled Packages section; a missing `storyTelling.jfif` asset; duplicate meta descriptions; and absent JSON-LD. Treat these as leads from the earlier audit summary, not proof of live account state. The uploaded audit file could not be re-read by the file parser during this documentation pass, so all IDs, exact file paths, current status and configuration details must be verified from the old project and Google accounts before launch.
 
 ### Preserve/verify
+
 - Existing homepage URL/domain.
 - Existing verified Google Analytics 4 property and measurement ID.
 - Existing Google Tag Manager container ID and tags/triggers/variables.
@@ -345,6 +365,7 @@ The previous audit summary mentioned React 19, TypeScript, Vite 6, Tailwind 4, F
 - Existing page title/description intent where still relevant, but write new homepage metadata for the new content.
 
 ### New site SEO
+
 - Arabic language and RTL attributes (`lang="ar"`, `dir="rtl"`).
 - Unique title and meta description for the homepage.
 - Canonical URL for the final production domain.
@@ -358,6 +379,7 @@ The previous audit summary mentioned React 19, TypeScript, Vite 6, Tailwind 4, F
 - Verify Search Console after deployment and submit sitemap if applicable.
 
 ### Tracking
+
 - Avoid double-loading GA4 (e.g. both directly and through GTM).
 - Avoid duplicate GTM containers.
 - Define events such as `package_search`, `package_filter`, `package_details_open`, `whatsapp_click` only if measurement plan and consent/privacy requirements are agreed.
@@ -384,16 +406,18 @@ The previous audit summary mentioned React 19, TypeScript, Vite 6, Tailwind 4, F
 ## 12. Acceptance checklist
 
 ### Content and design
+
 - [ ] Homepage sections match the approved reference structure.
-- [ ] New Fahad Travel copy only; no old-site copy reused.
+- [ ] New Al-Fahad Tourism copy only; no old-site copy reused.
 - [ ] No old-site photos reused.
 - [ ] Only nine approved destinations appear.
 - [ ] Package records match the supplied source.
 - [ ] No fake prices, reviews, statistics or claims.
 - [ ] Destination-specific package card and gallery imagery.
-- [ ] Logo is the existing approved Fahad Travel logo.
+- [ ] Logo is the existing approved Al-Fahad Tourism logo.
 
 ### Functionality
+
 - [ ] Search works in Arabic.
 - [ ] Country filter works for all nine destinations.
 - [ ] Search and filter combine correctly.
@@ -406,6 +430,7 @@ The previous audit summary mentioned React 19, TypeScript, Vite 6, Tailwind 4, F
 - [ ] Mobile menu and all anchor links work.
 
 ### Technical
+
 - [ ] No console errors.
 - [ ] No broken image requests.
 - [ ] No horizontal overflow on mobile.

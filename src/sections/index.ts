@@ -4,3 +4,4 @@ export { Hero } from "./Hero";
 export { PackageListing } from "./PackageListing";
 export { WorldGlobe } from "./WorldGlobe";
 export { PackageSlider } from "./PackageSlider";
+export { CustomerReviews } from "./CustomerReviews";

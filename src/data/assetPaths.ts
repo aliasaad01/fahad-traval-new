@@ -1,7 +1,7 @@
-import type { ApprovedDestinationId } from '@/src/types';
+import type { ApprovedDestinationId } from "@/src/types";
 
 /**
- * Fahad Travel — Local Asset-Path Conventions
+ * Al-Fahad Tourism — Local Asset-Path Conventions
  *
  * Defines consistent root-relative paths matching public/images/.
  * These helpers describe WHERE future approved images must be placed;
@@ -15,19 +15,19 @@ import type { ApprovedDestinationId } from '@/src/types';
  */
 
 export const ASSET_DIRS = {
-  destinations: '/images/destinations',
-  packages: '/images/packages',
-  favicon: '/favicon',
+  destinations: "/images/destinations",
+  packages: "/images/packages",
+  favicon: "/favicon",
 } as const;
 
-export type SupportedImageExtension = 'webp' | 'avif' | 'jpg' | 'png';
+export type SupportedImageExtension = "webp" | "avif" | "jpg" | "png";
 
 /**
  * Expected path for an approved destination card cover image.
  */
 export function getDestinationCoverPath(
   destinationSlug: ApprovedDestinationId,
-  ext: SupportedImageExtension = 'webp'
+  ext: SupportedImageExtension = "webp",
 ): string {
   return `${ASSET_DIRS.destinations}/${destinationSlug}/cover.${ext}`;
 }
@@ -37,7 +37,7 @@ export function getDestinationCoverPath(
  */
 export function getPackageCoverPath(
   packageSlug: string,
-  ext: SupportedImageExtension = 'webp'
+  ext: SupportedImageExtension = "webp",
 ): string {
   return `${ASSET_DIRS.packages}/${packageSlug}/cover.${ext}`;
 }
@@ -48,8 +48,8 @@ export function getPackageCoverPath(
 export function getPackageGalleryPath(
   packageSlug: string,
   index: number,
-  ext: SupportedImageExtension = 'webp'
+  ext: SupportedImageExtension = "webp",
 ): string {
-  const safeIndex = String(Math.max(1, Math.floor(index))).padStart(2, '0');
+  const safeIndex = String(Math.max(1, Math.floor(index))).padStart(2, "0");
   return `${ASSET_DIRS.packages}/${packageSlug}/gallery-${safeIndex}.${ext}`;
 }

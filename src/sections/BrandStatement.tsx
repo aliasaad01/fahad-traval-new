@@ -1,14 +1,14 @@
-import { BRAND_STATEMENT_CONTENT, SECTION_IDS } from '@/src/data/siteContent';
-import { CONTAINER_STYLES } from '@/src/styles';
+import { BRAND_STATEMENT_CONTENT, SECTION_IDS } from "@/src/data/siteContent";
+import { CONTAINER_STYLES } from "@/src/styles";
 
 const PHRASE_ALIGNMENT_CLASSES = [
-  'md:self-start md:ps-6 lg:ps-12 xl:ps-20',
-  'md:self-center',
-  'md:self-end md:pe-6 lg:pe-12 xl:pe-20',
+  "md:self-start md:ps-6 lg:ps-12 xl:ps-20",
+  "md:self-center",
+  "md:self-end md:pe-6 lg:pe-12 xl:pe-20",
 ] as const;
 
 /**
- * Animated Editorial Brand Statement Section for رحلات فهد.
+ * Animated Editorial Brand Statement Section for الفهد للسياحة.
  * Placed directly after PackageListing and before the upcoming destination discovery section.
  *
  * Background architecture (CSS-only, zero React state animation):
@@ -21,7 +21,8 @@ const PHRASE_ALIGNMENT_CLASSES = [
  * Under `prefers-reduced-motion: reduce`, CSS halts all cloud movement cleanly.
  */
 export function BrandStatement() {
-  const [firstPhrase, secondPhrase, thirdPhrase] = BRAND_STATEMENT_CONTENT.phrases;
+  const [firstPhrase, secondPhrase, thirdPhrase] =
+    BRAND_STATEMENT_CONTENT.phrases;
   const phrases = [firstPhrase, secondPhrase, thirdPhrase] as const;
 
   return (
@@ -35,18 +36,10 @@ export function BrandStatement() {
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 -z-10 overflow-hidden bg-gradient-to-b from-canvas via-brand-primary-soft/55 to-canvas"
       >
-        <div
-          className="editorial-cloud-layer editorial-cloud-a absolute -top-[16%] start-[8%] h-[108%] w-[86%] max-w-[78rem] rounded-full will-change-[transform,opacity] sm:start-[12%] sm:w-[68%]"
-        />
-        <div
-          className="editorial-cloud-layer editorial-cloud-b absolute -bottom-[18%] end-[6%] h-[104%] w-[84%] max-w-[74rem] rounded-full will-change-[transform,opacity] sm:end-[10%] sm:w-[66%]"
-        />
-        <div
-          className="editorial-cloud-layer editorial-cloud-c absolute top-[8%] start-[10%] h-[88%] w-[82%] max-w-[66rem] rounded-full will-change-[transform,opacity] sm:start-[18%] sm:w-[64%]"
-        />
-        <div
-          className="editorial-cloud-layer editorial-cloud-d absolute top-[14%] start-[22%] hidden h-[76%] w-[56%] max-w-[54rem] rounded-full will-change-[transform,opacity] sm:block"
-        />
+        <div className="editorial-cloud-layer editorial-cloud-a absolute -top-[16%] start-[8%] h-[108%] w-[86%] max-w-[78rem] rounded-full will-change-[transform,opacity] sm:start-[12%] sm:w-[68%]" />
+        <div className="editorial-cloud-layer editorial-cloud-b absolute -bottom-[18%] end-[6%] h-[104%] w-[84%] max-w-[74rem] rounded-full will-change-[transform,opacity] sm:end-[10%] sm:w-[66%]" />
+        <div className="editorial-cloud-layer editorial-cloud-c absolute top-[8%] start-[10%] h-[88%] w-[82%] max-w-[66rem] rounded-full will-change-[transform,opacity] sm:start-[18%] sm:w-[64%]" />
+        <div className="editorial-cloud-layer editorial-cloud-d absolute top-[14%] start-[22%] hidden h-[76%] w-[56%] max-w-[54rem] rounded-full will-change-[transform,opacity] sm:block" />
 
         {/* Soft luminous white edge fades for calm transitions with adjacent sections */}
         <div className="absolute inset-x-0 top-0 h-14 bg-gradient-to-b from-canvas to-transparent sm:h-20" />

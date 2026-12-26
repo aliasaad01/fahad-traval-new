@@ -1,22 +1,22 @@
 /**
- * Fahad Travel — Core Domain & Configuration Types
+ * Al-Fahad Tourism — Core Domain & Configuration Types
  * Matches PROJECT_SPECIFICATION.md v1.0.
  */
 
 export type ApprovedDestinationId =
-  | 'georgia'
-  | 'azerbaijan'
-  | 'maldives'
-  | 'sri-lanka'
-  | 'turkey'
-  | 'thailand'
-  | 'russia'
-  | 'bosnia'
-  | 'mauritius';
+  | "georgia"
+  | "azerbaijan"
+  | "maldives"
+  | "sri-lanka"
+  | "turkey"
+  | "thailand"
+  | "russia"
+  | "bosnia"
+  | "mauritius";
 
-export type CurrencyCode = 'SAR';
+export type CurrencyCode = "SAR";
 
-export type DataStatus = 'confirmed' | 'needs-review' | 'pending';
+export type DataStatus = "confirmed" | "needs-review" | "pending";
 
 export interface MediaAsset {
   /** Local root-relative path (e.g. /images/packages/...) */
@@ -84,8 +84,8 @@ export interface PackageItem {
 }
 
 export interface DataValidationIssue {
-  severity: 'error' | 'warning';
-  scope: 'destination' | 'package' | 'catalogue';
+  severity: "error" | "warning";
+  scope: "destination" | "package" | "catalogue";
   recordId: string;
   field: string;
   message: string;
@@ -106,8 +106,8 @@ export interface DataValidationResult {
 
 export interface CurrencyConfig {
   code: CurrencyCode;
-  symbolAr: 'ر.س';
-  locale: 'en-US';
+  symbolAr: "ر.س";
+  locale: "en-US";
 }
 
 export interface ContactConfig {
@@ -202,9 +202,9 @@ export interface BrandStatementContent {
 
 export interface SiteConfig {
   brand: BrandConfig;
-  lang: 'ar';
-  dir: 'rtl';
-  digitSystem: 'western';
+  lang: "ar";
+  dir: "rtl";
+  digitSystem: "western";
   currency: CurrencyConfig;
   contact: ContactConfig;
 }
@@ -219,9 +219,9 @@ export interface TrackingConfig {
 export interface SeoConfig {
   siteName: string;
   siteNameAr: string;
-  lang: 'ar';
-  dir: 'rtl';
-  locale: 'ar_SA';
+  lang: "ar";
+  dir: "rtl";
+  locale: "ar_SA";
   defaultTitle: string;
   defaultDescription: string;
   canonicalUrl: string | null;

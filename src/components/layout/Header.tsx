@@ -1,10 +1,10 @@
-import { useEffect, useRef, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
-import { Menu, X } from 'lucide-react';
-import { getDestinationAnchorId, getSortedDestinations } from '@/src/data';
-import { HEADER_COPY, SECTION_IDS, SITE_CONFIG } from '@/src/data/siteContent';
-import { buildWhatsAppUrl } from '@/src/lib/format';
-import { BUTTON_VARIANTS, CONTAINER_STYLES, MOTION_EASE } from '@/src/styles';
+import { useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import { Menu, X } from "lucide-react";
+import { getDestinationAnchorId, getSortedDestinations } from "@/src/data";
+import { HEADER_COPY, SECTION_IDS, SITE_CONFIG } from "@/src/data/siteContent";
+import { buildWhatsAppUrl } from "@/src/lib/format";
+import { BUTTON_VARIANTS, CONTAINER_STYLES, MOTION_EASE } from "@/src/styles";
 
 const DESTINATION_LINKS = getSortedDestinations().map((destination) => {
   const anchorId = getDestinationAnchorId(destination.slug);
@@ -20,7 +20,7 @@ function scrollToSectionHref(href: `#${string}`): void {
   const id = href.slice(1);
   const target = document.getElementById(id);
   if (target) {
-    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    target.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 }
 
@@ -40,19 +40,19 @@ export function Header() {
     }
 
     const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
+    document.body.style.overflow = "hidden";
 
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
+      if (event.key === "Escape") {
         setIsMenuOpen(false);
         menuToggleRef.current?.focus();
       }
     };
 
-    window.addEventListener('keydown', onKeyDown);
+    window.addEventListener("keydown", onKeyDown);
     return () => {
       document.body.style.overflow = previousOverflow;
-      window.removeEventListener('keydown', onKeyDown);
+      window.removeEventListener("keydown", onKeyDown);
     };
   }, [isMenuOpen]);
 
@@ -67,7 +67,7 @@ export function Header() {
   const handleNavClick = (
     event: React.MouseEvent<HTMLAnchorElement>,
     id: string | null,
-    href: `#${string}`
+    href: `#${string}`,
   ) => {
     const target = document.getElementById(href.slice(1));
     setActiveId(id);
@@ -99,7 +99,7 @@ export function Header() {
   };
 
   const renderContactAction = (fullWidth = false) => {
-    const classes = `${BUTTON_VARIANTS.headerPill} ${fullWidth ? 'w-full' : ''}`;
+    const classes = `${BUTTON_VARIANTS.headerPill} ${fullWidth ? "w-full" : ""}`;
 
     if (whatsappUrl) {
       return (
@@ -132,7 +132,7 @@ export function Header() {
       <div
         className={`${CONTAINER_STYLES.header} flex h-16 items-center justify-between gap-3 sm:gap-4 lg:h-[73px] lg:gap-4 lg:px-5 xl:gap-6 xl:px-8 2xl:px-10`}
       >
-        {/* Far Right (RTL Start): Supplied Fahad Travel Logo & Wordmark */}
+        {/* Far Right (RTL Start): Supplied Al-Fahad Tourism Logo & Wordmark */}
         <a
           href={`#${SECTION_IDS.hero}`}
           onClick={(e) => handleNavClick(e, null, `#${SECTION_IDS.hero}`)}
@@ -162,11 +162,11 @@ export function Header() {
                 key={link.id}
                 href={link.href}
                 onClick={(e) => handleNavClick(e, link.id, link.href)}
-                aria-current={isActive ? 'true' : undefined}
+                aria-current={isActive ? "true" : undefined}
                 className={`relative inline-flex shrink-0 items-center whitespace-nowrap border-b-2 py-1.5 font-semibold text-brand-secondary transition-colors duration-[var(--duration-fast)] ease-[var(--ease-standard)] hover:text-brand-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus lg:text-[13px] xl:text-[14px] 2xl:text-[15px] ${
                   isActive
-                    ? 'border-brand-secondary text-brand-primary'
-                    : 'border-transparent hover:border-brand-secondary/50'
+                    ? "border-brand-secondary text-brand-primary"
+                    : "border-transparent hover:border-brand-secondary/50"
                 }`}
               >
                 {link.labelAr}
@@ -217,7 +217,9 @@ export function Header() {
             <div
               className={`${CONTAINER_STYLES.header} flex items-center justify-between gap-4 py-2 text-caption text-brand-primary`}
             >
-              <p className="m-0 font-medium">{HEADER_COPY.whatsappPendingMessage}</p>
+              <p className="m-0 font-medium">
+                {HEADER_COPY.whatsappPendingMessage}
+              </p>
               <button
                 type="button"
                 onClick={dismissPendingNotice}
@@ -257,7 +259,9 @@ export function Header() {
               transition={{ duration: 0.18, ease: MOTION_EASE.standard }}
               className="absolute inset-x-0 top-full z-40 max-h-[calc(100dvh-64px)] overflow-y-auto border-b border-border bg-canvas shadow-floating lg:hidden"
             >
-              <div className={`${CONTAINER_STYLES.header} flex flex-col gap-1 py-4`}>
+              <div
+                className={`${CONTAINER_STYLES.header} flex flex-col gap-1 py-4`}
+              >
                 {DESTINATION_LINKS.map((link) => {
                   const isActive = activeId === link.id;
                   return (
@@ -265,11 +269,11 @@ export function Header() {
                       key={link.id}
                       href={link.href}
                       onClick={(e) => handleNavClick(e, link.id, link.href)}
-                      aria-current={isActive ? 'true' : undefined}
+                      aria-current={isActive ? "true" : undefined}
                       className={`flex min-h-11 items-center rounded-control px-4 text-body font-semibold transition-colors ${
                         isActive
-                          ? 'bg-brand-primary-soft text-brand-primary'
-                          : 'text-brand-secondary hover:bg-brand-primary-soft/60 hover:text-brand-primary'
+                          ? "bg-brand-primary-soft text-brand-primary"
+                          : "text-brand-secondary hover:bg-brand-primary-soft/60 hover:text-brand-primary"
                       }`}
                     >
                       {link.labelAr}

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { useReducedMotion } from "framer-motion";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { getDisplayablePackages } from "@/src/data";
@@ -12,25 +12,27 @@ interface PackageSliderProps {
 }
 
 const PACKAGES = getDisplayablePackages();
+const AUTO_SPEED = 32;
+const RESUME_DELAY = 1400;
 
 export function PackageSlider({ onSelectPackage }: PackageSliderProps) {
   const trackRef = useRef<HTMLDivElement | null>(null);
   const frameRef = useRef<number | null>(null);
   const lastTimeRef = useRef<number | null>(null);
-  const pausedRef = useRef(false);
+  const resumeAtRef = useRef(0);
   const draggingRef = useRef(false);
-  const dragStartRef = useRef({ x: 0, scrollLeft: 0 });
   const draggedRef = useRef(false);
+  const dragStartRef = useRef({ x: 0, scrollLeft: 0 });
 
-  const [isPaused, setIsPaused] = useState(false);
-  const [isDragging, setIsDragging] = useState(false);
   const shouldReduceMotion = Boolean(useReducedMotion());
+
+  const pauseTemporarily = () => {
+    resumeAtRef.current = performance.now() + RESUME_DELAY;
+  };
 
   useEffect(() => {
     const track = trackRef.current;
     if (!track || shouldReduceMotion || PACKAGES.length < 2) return;
-
-    const speed = 28; // pixels per second
 
     const animate = (time: number) => {
       if (lastTimeRef.current === null) {
@@ -40,15 +42,19 @@ export function PackageSlider({ onSelectPackage }: PackageSliderProps) {
       const delta = Math.min(time - lastTimeRef.current, 40);
       lastTimeRef.current = time;
 
-      if (!pausedRef.current && !draggingRef.current) {
-        const halfWidth = track.scrollWidth / 2;
+      const halfWidth = track.scrollWidth / 2;
 
-        if (halfWidth > 0) {
-          track.scrollLeft += (speed * delta) / 1000;
+      if (
+        !draggingRef.current &&
+        time >= resumeAtRef.current &&
+        halfWidth > 0
+      ) {
+        track.scrollLeft += (AUTO_SPEED * delta) / 1000;
 
-          if (track.scrollLeft >= halfWidth) {
-            track.scrollLeft -= halfWidth;
-          }
+        if (track.scrollLeft >= halfWidth) {
+          track.scrollLeft -= halfWidth;
+        } else if (track.scrollLeft < 0) {
+          track.scrollLeft += halfWidth;
         }
       }
 
@@ -65,45 +71,37 @@ export function PackageSlider({ onSelectPackage }: PackageSliderProps) {
     };
   }, [shouldReduceMotion]);
 
-  const pause = () => {
-    pausedRef.current = true;
-    setIsPaused(true);
-  };
-
-  const resume = () => {
-    if (draggingRef.current) return;
-    pausedRef.current = false;
-    setIsPaused(false);
-  };
-
   const scrollByCard = (direction: "next" | "previous") => {
     const track = trackRef.current;
     if (!track) return;
 
-    const amount = Math.max(track.clientWidth * 0.7, 240);
+    pauseTemporarily();
+
+    const amount = Math.max(track.clientWidth * 0.65, 240);
 
     track.scrollBy({
       left: direction === "next" ? amount : -amount,
-      behavior: shouldReduceMotion ? "instant" : "smooth",
+      behavior: shouldReduceMotion ? "auto" : "smooth",
     });
   };
 
   const handlePointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
-    if (event.pointerType !== "mouse") return;
-
     const track = trackRef.current;
     if (!track) return;
 
-    draggingRef.current = true;
-    draggedRef.current = false;
-    dragStartRef.current = {
-      x: event.clientX,
-      scrollLeft: track.scrollLeft,
-    };
+    pauseTemporarily();
 
-    track.setPointerCapture(event.pointerId);
-    setIsDragging(true);
-    pause();
+    if (event.pointerType === "mouse") {
+      draggingRef.current = true;
+      draggedRef.current = false;
+
+      dragStartRef.current = {
+        x: event.clientX,
+        scrollLeft: track.scrollLeft,
+      };
+
+      track.setPointerCapture(event.pointerId);
+    }
   };
 
   const handlePointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
@@ -120,16 +118,15 @@ export function PackageSlider({ onSelectPackage }: PackageSliderProps) {
   };
 
   const handlePointerUp = () => {
-    if (!draggingRef.current) return;
+    if (draggingRef.current) {
+      draggingRef.current = false;
 
-    draggingRef.current = false;
-    setIsDragging(false);
+      window.setTimeout(() => {
+        draggedRef.current = false;
+      }, 100);
+    }
 
-    window.setTimeout(() => {
-      draggedRef.current = false;
-    }, 0);
-
-    resume();
+    pauseTemporarily();
   };
 
   const handlePackageClick = (
@@ -142,6 +139,7 @@ export function PackageSlider({ onSelectPackage }: PackageSliderProps) {
       return;
     }
 
+    pauseTemporarily();
     onSelectPackage?.(pkg, event.currentTarget);
   };
 
@@ -187,14 +185,6 @@ export function PackageSlider({ onSelectPackage }: PackageSliderProps) {
       id="package-slider"
       aria-labelledby="package-slider-heading"
       className="w-full overflow-hidden bg-surface py-16 sm:py-20 lg:py-24"
-      onMouseEnter={pause}
-      onMouseLeave={resume}
-      onFocusCapture={pause}
-      onBlurCapture={(event) => {
-        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
-          resume();
-        }
-      }}
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mb-8 flex items-end justify-between gap-4 sm:mb-10">
@@ -235,9 +225,7 @@ export function PackageSlider({ onSelectPackage }: PackageSliderProps) {
       <div
         ref={trackRef}
         dir="ltr"
-        className={`flex w-full gap-4 overflow-x-auto px-4 pb-4 sm:gap-5 sm:px-6 lg:px-8 ${
-          isDragging ? "cursor-grabbing select-none" : "cursor-grab"
-        }`}
+        className="flex w-full cursor-grab gap-4 overflow-x-auto px-4 pb-4 active:cursor-grabbing sm:gap-5 sm:px-6 lg:px-8"
         style={{
           scrollbarWidth: "none",
           touchAction: "pan-x",
@@ -247,10 +235,8 @@ export function PackageSlider({ onSelectPackage }: PackageSliderProps) {
         onPointerUp={handlePointerUp}
         onPointerCancel={handlePointerUp}
         onLostPointerCapture={handlePointerUp}
-        onWheel={pause}
-        onScroll={() => {
-          if (shouldReduceMotion) return;
-        }}
+        onWheel={pauseTemporarily}
+        onKeyDown={pauseTemporarily}
       >
         {PACKAGES.map((pkg, index) => renderPackage(pkg, index))}
         {PACKAGES.map((pkg, index) => renderPackage(pkg, index, true))}
@@ -259,10 +245,6 @@ export function PackageSlider({ onSelectPackage }: PackageSliderProps) {
       <div className="mt-3 text-center text-xs text-ink-muted sm:hidden">
         اسحب لاكتشاف باقي البكجات
       </div>
-
-      <span className="sr-only" aria-live="polite">
-        {isPaused ? "تم إيقاف حركة البكجات مؤقتاً" : "عرض البكجات"}
-      </span>
     </section>
   );
 }

@@ -1,8 +1,9 @@
 import { useRef, useState } from "react";
-import { FloatingWhatsApp, Header } from "@/src/components/layout";
+import { FloatingWhatsApp, Footer, Header } from "@/src/components/layout";
 import { PackageDetailsModal } from "@/src/components/ui";
 import {
   BrandStatement,
+  CustomerReviews,
   FeaturedBenefits,
   Hero,
   PackageListing,
@@ -13,7 +14,7 @@ import { SITE_CONFIG } from "@/src/data/siteContent";
 import type { PackageItem } from "@/src/types";
 
 /**
- * Fahad Travel (رحلات فهد) — Header, Hero, Featured Benefits, Package Listing,
+ * Al-Fahad Tourism (الفهد للسياحة) — Header, Hero, Featured Benefits, Package Listing,
  * Animated Editorial Brand Statement, Package Details Modal, and Floating WhatsApp.
  * The destination discovery section and subsequent homepage sections will be added after approval.
  */
@@ -54,9 +55,11 @@ export default function App() {
           onSelectPackage={handleSelectPackage}
         />
         <BrandStatement />
-        {/* <WorldGlobe /> */}
-        {/* <PackageSlider onSelectPackage={handleSelectPackage} /> */}
+        <WorldGlobe />
+        <PackageSlider onSelectPackage={handleSelectPackage} />
+        <CustomerReviews />
       </main>
+      <Footer />
       <FloatingWhatsApp />
       <PackageDetailsModal
         pkg={selectedPackage}

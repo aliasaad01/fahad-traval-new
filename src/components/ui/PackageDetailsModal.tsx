@@ -1,5 +1,5 @@
-import { useEffect, useRef } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { useEffect, useRef } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   Building2,
   CalendarDays,
@@ -9,9 +9,12 @@ import {
   Route,
   Users,
   X,
-} from 'lucide-react';
-import { PackageGallery } from './PackageGallery';
-import { PACKAGE_LISTING_CONTENT, PACKAGE_MODAL_COPY } from '@/src/data/siteContent';
+} from "lucide-react";
+import { PackageGallery } from "./PackageGallery";
+import {
+  PACKAGE_LISTING_CONTENT,
+  PACKAGE_MODAL_COPY,
+} from "@/src/data/siteContent";
 import {
   buildPackageInquiryMessage,
   buildWhatsAppUrl,
@@ -21,9 +24,12 @@ import {
   formatPackageTravelersAr,
   formatSarPrice,
   formatStopsCountAr,
-} from '@/src/lib/format';
-import { MODAL_BACKDROP_VARIANTS, MODAL_PANEL_VARIANTS } from '@/src/styles/motion';
-import type { PackageItem } from '@/src/types';
+} from "@/src/lib/format";
+import {
+  MODAL_BACKDROP_VARIANTS,
+  MODAL_PANEL_VARIANTS,
+} from "@/src/styles/motion";
+import type { PackageItem } from "@/src/types";
 
 export interface PackageDetailsModalProps {
   pkg: PackageItem | null;
@@ -33,16 +39,16 @@ export interface PackageDetailsModalProps {
 }
 
 const FOCUSABLE_SELECTOR = [
-  'a[href]',
-  'button:not([disabled])',
-  'input:not([disabled])',
-  'select:not([disabled])',
-  'textarea:not([disabled])',
+  "a[href]",
+  "button:not([disabled])",
+  "input:not([disabled])",
+  "select:not([disabled])",
+  "textarea:not([disabled])",
   '[tabindex]:not([tabindex="-1"])',
-].join(',');
+].join(",");
 
 /**
- * Accessible, mobile-first Package Details Modal for رحلات فهد.
+ * Accessible, mobile-first Package Details Modal for الفهد للسياحة.
  * - Opens over the homepage without navigation or reload.
  * - Locks body scroll, traps Tab/Shift+Tab focus, handles Escape and backdrop click.
  * - Restores focus to the exact Details trigger button on close.
@@ -67,7 +73,7 @@ export function PackageDetailsModal({
       if (hadOpenPackageRef.current) {
         hadOpenPackageRef.current = false;
         const triggerEl = returnFocusRef?.current;
-        if (triggerEl && typeof triggerEl.focus === 'function') {
+        if (triggerEl && typeof triggerEl.focus === "function") {
           window.requestAnimationFrame(() => {
             triggerEl.focus();
           });
@@ -78,27 +84,29 @@ export function PackageDetailsModal({
 
     hadOpenPackageRef.current = true;
     const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
+    document.body.style.overflow = "hidden";
 
     const focusRaf = window.requestAnimationFrame(() => {
       closeButtonRef.current?.focus();
     });
 
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
+      if (event.key === "Escape") {
         event.preventDefault();
         onCloseRef.current();
         return;
       }
 
-      if (event.key !== 'Tab') return;
+      if (event.key !== "Tab") return;
 
       const dialog = dialogRef.current;
       if (!dialog) return;
 
       const focusable = Array.from(
-        dialog.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR)
-      ).filter((el) => el.getClientRects().length > 0 || el === document.activeElement);
+        dialog.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR),
+      ).filter(
+        (el) => el.getClientRects().length > 0 || el === document.activeElement,
+      );
 
       if (focusable.length === 0) {
         event.preventDefault();
@@ -123,11 +131,11 @@ export function PackageDetailsModal({
       }
     };
 
-    document.addEventListener('keydown', handleKeyDown);
+    document.addEventListener("keydown", handleKeyDown);
 
     return () => {
       window.cancelAnimationFrame(focusRaf);
-      document.removeEventListener('keydown', handleKeyDown);
+      document.removeEventListener("keydown", handleKeyDown);
       document.body.style.overflow = previousOverflow;
     };
   }, [pkg, returnFocusRef]);
@@ -136,8 +144,8 @@ export function PackageDetailsModal({
   const whatsappUrl = pkg
     ? buildWhatsAppUrl(buildPackageInquiryMessage(pkg.title))
     : null;
-  const trimmedHotelInfo = pkg?.hotelInfoAr?.trim() ?? '';
-  const trimmedSummary = pkg?.summary?.trim() ?? '';
+  const trimmedHotelInfo = pkg?.hotelInfoAr?.trim() ?? "";
+  const trimmedSummary = pkg?.summary?.trim() ?? "";
 
   return (
     <AnimatePresence>
@@ -145,9 +153,9 @@ export function PackageDetailsModal({
         <motion.div
           key="package-modal-backdrop"
           variants={shouldReduceMotion ? undefined : MODAL_BACKDROP_VARIANTS}
-          initial={shouldReduceMotion ? false : 'hidden'}
+          initial={shouldReduceMotion ? false : "hidden"}
           animate="visible"
-          exit={shouldReduceMotion ? undefined : 'exit'}
+          exit={shouldReduceMotion ? undefined : "exit"}
           onClick={onClose}
           className="fixed inset-0 z-50 flex items-end justify-center overscroll-contain bg-surface-dark/55 backdrop-blur-[2px] sm:items-center sm:p-5 lg:p-6"
         >
@@ -159,9 +167,9 @@ export function PackageDetailsModal({
             aria-labelledby="package-modal-title"
             tabIndex={-1}
             variants={shouldReduceMotion ? undefined : MODAL_PANEL_VARIANTS}
-            initial={shouldReduceMotion ? false : 'hidden'}
+            initial={shouldReduceMotion ? false : "hidden"}
             animate="visible"
-            exit={shouldReduceMotion ? undefined : 'exit'}
+            exit={shouldReduceMotion ? undefined : "exit"}
             onClick={(event) => event.stopPropagation()}
             className="flex h-[100dvh] w-full flex-col overflow-hidden bg-canvas text-ink shadow-modal outline-none sm:h-auto sm:max-h-[90dvh] sm:max-w-3xl sm:rounded-modal lg:max-w-5xl"
           >
@@ -390,7 +398,10 @@ export function PackageDetailsModal({
                   rel="noopener noreferrer"
                   className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-control bg-whatsapp px-6 py-3 text-body font-bold text-white transition-[background-color,transform] duration-[var(--duration-fast)] ease-[var(--ease-standard)] hover:bg-whatsapp-hover active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus sm:w-auto sm:min-w-[18rem]"
                 >
-                  <MessageCircle className="h-5 w-5 shrink-0" aria-hidden="true" />
+                  <MessageCircle
+                    className="h-5 w-5 shrink-0"
+                    aria-hidden="true"
+                  />
                   <span>{PACKAGE_MODAL_COPY.whatsappCtaLabelAr}</span>
                 </a>
               ) : (
@@ -401,7 +412,10 @@ export function PackageDetailsModal({
                   title={PACKAGE_LISTING_CONTENT.whatsappPendingLabelAr}
                   className="inline-flex min-h-12 w-full cursor-not-allowed items-center justify-center gap-2 rounded-control border border-border bg-surface-muted px-6 py-3 text-body font-bold text-ink-subtle sm:w-auto sm:min-w-[18rem]"
                 >
-                  <MessageCircle className="h-5 w-5 shrink-0" aria-hidden="true" />
+                  <MessageCircle
+                    className="h-5 w-5 shrink-0"
+                    aria-hidden="true"
+                  />
                   <span>{PACKAGE_MODAL_COPY.whatsappCtaLabelAr}</span>
                 </button>
               )}
