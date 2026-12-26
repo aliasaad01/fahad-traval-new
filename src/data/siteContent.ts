@@ -105,48 +105,51 @@ export const HERO_CONTENT: HeroContent = {
 export const FEATURED_BENEFITS_CONTENT: FeaturedBenefitsContent = {
   headingPrefixAr: "مزايا باقات",
   headingHighlightAr: SITE_CONFIG.brand.nameAr,
+
   items: [
     {
       id: "all-in-one-package",
-      highlightAr: "باكج شامل",
-      suffixAr: "لتفاصيل رحلتك",
+      highlightAr: "رحلة متكاملة",
+      suffixAr: "بتفاصيل مرتبة من البداية",
       isConfirmed: false,
       reviewNote:
         "Confirm exact scope of bundled services across all published packages.",
     },
     {
       id: "airport-transfers",
-      prefixAr: "الاستقبال والتوديع",
-      highlightAr: "من وإلى المطار",
+      prefixAr: "تنقّلاتك تبدأ براحة مع",
+      highlightAr: "خدمة التوصيل للمطار",
       isConfirmed: false,
       reviewNote:
         "Confirm airport pickup/drop-off coverage for every approved destination.",
     },
     {
       id: "hotel-bookings",
-      highlightAr: "حجوزات الفنادق",
-      suffixAr: "المختارة بعناية",
+      highlightAr: "إقامات مختارة",
+      suffixAr: "لتستمتع بوقت أجمل",
       isConfirmed: false,
       reviewNote:
         "Confirm standard hotel tiers, board basis (e.g. breakfast), and exceptions.",
     },
     {
       id: "private-cars",
-      highlightAr: "سيارات خاصة",
-      suffixAr: "للتنقّل المريح",
+      highlightAr: "تنقّل بسيارات خاصة",
+      suffixAr: "لمزيد من الراحة والخصوصية",
       isConfirmed: false,
       reviewNote:
         "Confirm private car/driver availability across all destinations and tours.",
     },
     {
       id: "taxes-clarity",
-      prefixAr: "توضيح السعر وما يشمله من",
-      highlightAr: "الضرائب حسب كل عرض",
+      prefixAr: "تفاصيل واضحة حول السعر و",
+      highlightAr: "الرسوم والضرائب",
+      suffixAr: "بحسب تفاصيل كل باقة",
       isConfirmed: false,
       reviewNote:
         'Confirm whether all taxes and fees are universally included before stating "السعر شامل كافة الضرائب".',
     },
   ],
+
   promoLine1Ar: "فنادق أنيقة، وتجارب ممتعة،",
   promoLine2PrefixAr: "وعروض مختارة",
   promoLine2HighlightAr: "لفترة محدودة",
