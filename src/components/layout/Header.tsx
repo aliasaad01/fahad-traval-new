@@ -1,21 +1,21 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Menu, X } from "lucide-react";
-import { getDestinationAnchorId, getSortedDestinations } from "@/src/data";
+import { MapPin, Menu, MessageCircle, X } from "lucide-react";
+import { getDisplayablePackages, getSortedDestinations } from "@/src/data";
+import type { Destination, PackageItem } from "@/src/types";
 import { HEADER_COPY, SECTION_IDS, SITE_CONFIG } from "@/src/data/siteContent";
-import { buildWhatsAppUrl } from "@/src/lib/format";
+import { buildPackageInquiryMessage, buildWhatsAppUrl } from "@/src/lib/format";
 import { BUTTON_VARIANTS, CONTAINER_STYLES, MOTION_EASE } from "@/src/styles";
 
-const DESTINATION_LINKS = getSortedDestinations().map((destination) => {
-  const anchorId = getDestinationAnchorId(destination.slug);
+const DESTINATION_LINKS = getSortedDestinations();
+const DISPLAYABLE_PACKAGES = getDisplayablePackages();
 
-  return {
-    id: anchorId,
-    slug: destination.slug,
-    labelAr: destination.nameAr,
-    href: `#${anchorId}` as `#${string}`,
-  };
-});
+export interface HeaderProps {
+  onSelectPackage?: (
+    pkg: PackageItem,
+    triggerEl?: HTMLButtonElement | null,
+  ) => void;
+}
 
 function scrollToSectionHref(href: `#${string}`): void {
   const id = href.slice(1);
@@ -26,13 +26,16 @@ function scrollToSectionHref(href: `#${string}`): void {
   }
 }
 
-export function Header() {
+export function Header({ onSelectPackage }: HeaderProps) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [activeId, setActiveId] = useState<string | null>(null);
   const [showPendingNotice, setShowPendingNotice] = useState(false);
+  const [selectedDestination, setSelectedDestination] =
+    useState<Destination | null>(null);
 
   const menuToggleRef = useRef<HTMLButtonElement | null>(null);
   const noticeTimerRef = useRef<number | null>(null);
+  const destinationTriggerRef = useRef<HTMLElement | null>(null);
 
   const whatsappUrl = buildWhatsAppUrl();
 
@@ -60,6 +63,31 @@ export function Header() {
   }, [isMenuOpen]);
 
   useEffect(() => {
+    if (!selectedDestination) {
+      return;
+    }
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setSelectedDestination(null);
+        window.requestAnimationFrame(() => {
+          destinationTriggerRef.current?.focus();
+        });
+      }
+    };
+
+    window.addEventListener("keydown", onKeyDown);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [selectedDestination]);
+
+  useEffect(() => {
     return () => {
       if (noticeTimerRef.current !== null) {
         window.clearTimeout(noticeTimerRef.current);
@@ -81,6 +109,35 @@ export function Header() {
       event.preventDefault();
       scrollToSectionHref(href);
     }
+  };
+
+  const handleDestinationClick = (
+    destination: Destination,
+    trigger: HTMLButtonElement,
+  ) => {
+    destinationTriggerRef.current = trigger;
+    setActiveId(destination.slug);
+    setIsMenuOpen(false);
+
+    const matchingPackages = DISPLAYABLE_PACKAGES.filter(
+      (pkg) => pkg.countryId === destination.id,
+    );
+
+    if (matchingPackages.length === 1 && onSelectPackage) {
+      setSelectedDestination(null);
+      onSelectPackage(matchingPackages[0], trigger);
+      return;
+    }
+
+    setSelectedDestination(destination);
+  };
+
+  const handleCloseDestination = () => {
+    setSelectedDestination(null);
+
+    window.requestAnimationFrame(() => {
+      destinationTriggerRef.current?.focus();
+    });
   };
 
   const handlePendingWhatsApp = () => {
@@ -134,6 +191,12 @@ export function Header() {
     );
   };
 
+  const destinationPackages = selectedDestination
+    ? DISPLAYABLE_PACKAGES.filter(
+        (pkg) => pkg.countryId === selectedDestination.id,
+      )
+    : [];
+
   return (
     <header className="sticky top-0 z-20 w-full border-b border-border-subtle bg-canvas">
       <div
@@ -159,23 +222,26 @@ export function Header() {
           aria-label={HEADER_COPY.navAriaLabel}
           className="hidden min-w-0 items-center justify-center lg:flex lg:gap-3.5 xl:gap-5 2xl:gap-7"
         >
-          {DESTINATION_LINKS.map((link) => {
-            const isActive = activeId === link.id;
+          {DESTINATION_LINKS.map((destination) => {
+            const isActive = activeId === destination.slug;
 
             return (
-              <a
-                key={link.id}
-                href={link.href}
-                onClick={(e) => handleNavClick(e, link.id, link.href)}
-                aria-current={isActive ? "true" : undefined}
+              <button
+                key={destination.id}
+                type="button"
+                onClick={(event) =>
+                  handleDestinationClick(destination, event.currentTarget)
+                }
+                aria-haspopup="dialog"
+                aria-expanded={selectedDestination?.id === destination.id}
                 className={`relative inline-flex shrink-0 items-center whitespace-nowrap border-b-2 py-1.5 font-semibold text-brand-secondary transition-colors duration-[var(--duration-fast)] ease-[var(--ease-standard)] hover:text-brand-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus lg:text-[13px] xl:text-[14px] 2xl:text-[15px] ${
                   isActive
                     ? "border-brand-primary text-brand-primary"
                     : "border-transparent hover:border-brand-primary/50"
                 }`}
               >
-                {link.labelAr}
-              </a>
+                {destination.nameAr}
+              </button>
             );
           })}
         </nav>
@@ -262,30 +328,33 @@ export function Header() {
               aria-label={HEADER_COPY.mobileMenuAriaLabel}
               initial={{ opacity: 0, y: -8 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -8 }}
+              exit={{ opacity: 0 }}
               transition={{ duration: 0.18, ease: MOTION_EASE.standard }}
               className="absolute inset-x-0 top-full z-40 max-h-[calc(100dvh-64px)] overflow-y-auto border-b border-border bg-canvas shadow-floating lg:hidden"
             >
               <div
                 className={`${CONTAINER_STYLES.header} flex flex-col gap-1 py-4`}
               >
-                {DESTINATION_LINKS.map((link) => {
-                  const isActive = activeId === link.id;
+                {DESTINATION_LINKS.map((destination) => {
+                  const isActive = activeId === destination.slug;
 
                   return (
-                    <a
-                      key={link.id}
-                      href={link.href}
-                      onClick={(e) => handleNavClick(e, link.id, link.href)}
-                      aria-current={isActive ? "true" : undefined}
-                      className={`flex min-h-11 items-center rounded-control px-4 text-body font-semibold transition-colors ${
+                    <button
+                      key={destination.id}
+                      type="button"
+                      onClick={(event) =>
+                        handleDestinationClick(destination, event.currentTarget)
+                      }
+                      aria-haspopup="dialog"
+                      aria-expanded={selectedDestination?.id === destination.id}
+                      className={`flex min-h-11 items-center rounded-control px-4 text-right text-body font-semibold transition-colors ${
                         isActive
                           ? "bg-brand-primary-soft text-brand-primary"
                           : "text-brand-secondary hover:bg-brand-primary-soft/60 hover:text-brand-primary"
                       }`}
                     >
-                      {link.labelAr}
-                    </a>
+                      {destination.nameAr}
+                    </button>
                   );
                 })}
 
@@ -295,6 +364,165 @@ export function Header() {
               </div>
             </motion.nav>
           </>
+        )}
+      </AnimatePresence>
+
+      {/* Destination Offers / Upcoming Offers Popup */}
+      <AnimatePresence>
+        {selectedDestination && (
+          <motion.div
+            key={`destination-backdrop-${selectedDestination.id}`}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.18 }}
+            onClick={handleCloseDestination}
+            className="fixed inset-0 z-[60] flex items-center justify-center bg-surface-dark/65 p-4 backdrop-blur-sm sm:p-6"
+          >
+            <motion.section
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="destination-dialog-title"
+              initial={{ opacity: 0, y: 16, scale: 0.98 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 12, scale: 0.98 }}
+              transition={{ duration: 0.2, ease: MOTION_EASE.standard }}
+              onClick={(event) => event.stopPropagation()}
+              className="relative flex max-h-[88dvh] w-full max-w-xl flex-col overflow-hidden rounded-modal border border-border-subtle bg-canvas text-ink shadow-modal"
+            >
+              <div className="flex shrink-0 items-start justify-between gap-4 border-b border-border-subtle bg-surface px-5 py-4 sm:px-7 sm:py-5">
+                <div className="min-w-0">
+                  <span className="mb-2 inline-flex items-center gap-1.5 rounded-full border border-brand-primary/15 bg-brand-primary-soft px-3 py-1 text-xs font-bold text-brand-primary">
+                    <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
+                    وجهتنا
+                  </span>
+
+                  <h2
+                    id="destination-dialog-title"
+                    className="font-display text-xl font-bold text-ink sm:text-2xl"
+                  >
+                    {selectedDestination.nameAr}
+                  </h2>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={handleCloseDestination}
+                  aria-label="إغلاق نافذة الوجهة"
+                  className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-border bg-canvas text-ink transition-colors hover:bg-brand-primary-soft hover:text-brand-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+                >
+                  <X className="h-5 w-5" aria-hidden="true" />
+                </button>
+              </div>
+
+              <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-5 sm:p-7">
+                {selectedDestination.cardImage && (
+                  <div className="mb-5 overflow-hidden rounded-media border border-border-subtle bg-surface">
+                    <img
+                      src={selectedDestination.cardImage.src}
+                      alt={selectedDestination.cardImage.alt}
+                      className="aspect-[16/9] w-full object-cover"
+                    />
+                  </div>
+                )}
+
+                {selectedDestination.summary && (
+                  <p className="mb-5 text-sm leading-[2] text-ink-secondary">
+                    {selectedDestination.summary}
+                  </p>
+                )}
+
+                {destinationPackages.length > 0 ? (
+                  <div>
+                    <h3 className="mb-3 font-display text-base font-bold text-ink">
+                      العروض المتاحة في {selectedDestination.nameAr}
+                    </h3>
+
+                    <div className="space-y-3">
+                      {destinationPackages.map((pkg) => {
+                        const packageWhatsappUrl = buildWhatsAppUrl(
+                          buildPackageInquiryMessage(pkg.title),
+                        );
+
+                        return (
+                          <div
+                            key={pkg.id}
+                            className="rounded-media border border-border-subtle bg-surface p-4"
+                          >
+                            <h4 className="font-semibold leading-relaxed text-ink">
+                              {pkg.title}
+                            </h4>
+
+                            <p className="mt-1 text-xs text-ink-muted">
+                              {pkg.durationDays} أيام · {pkg.durationNights}{" "}
+                              ليالٍ
+                            </p>
+
+                            <div className="mt-3 flex flex-wrap items-center gap-2">
+                              <button
+                                type="button"
+                                onClick={(event) => {
+                                  if (onSelectPackage) {
+                                    const trigger = event.currentTarget;
+                                    setSelectedDestination(null);
+                                    onSelectPackage(pkg, trigger);
+                                  }
+                                }}
+                                className="inline-flex min-h-10 items-center justify-center rounded-control bg-brand-primary px-4 py-2 text-sm font-bold text-white transition-colors hover:bg-brand-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+                              >
+                                عرض التفاصيل
+                              </button>
+
+                              {packageWhatsappUrl && (
+                                <a
+                                  href={packageWhatsappUrl}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="inline-flex min-h-10 items-center justify-center gap-2 rounded-control bg-whatsapp px-4 py-2 text-sm font-bold text-white transition-colors hover:bg-whatsapp-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+                                >
+                                  <MessageCircle
+                                    className="h-4 w-4"
+                                    aria-hidden="true"
+                                  />
+                                  استفسر عن العرض
+                                </a>
+                              )}
+                            </div>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </div>
+                ) : (
+                  <div className="rounded-modal border border-brand-primary/15 bg-brand-primary-soft p-5 text-center">
+                    <MapPin
+                      className="mx-auto mb-3 h-8 w-8 text-brand-primary"
+                      aria-hidden="true"
+                    />
+
+                    <h3 className="font-display text-lg font-bold text-ink">
+                      العروض قريباً
+                    </h3>
+
+                    <p className="mt-2 text-sm leading-[1.9] text-ink-secondary">
+                      نعمل على تجهيز عروض {selectedDestination.nameAr}. تابعنا
+                      للاطلاع على البرامج السياحية القادمة.
+                    </p>
+                  </div>
+                )}
+              </div>
+
+              <div className="shrink-0 border-t border-border-subtle bg-canvas px-5 py-3 sm:px-7">
+                <button
+                  type="button"
+                  onClick={handleCloseDestination}
+                  className="inline-flex min-h-11 w-full items-center justify-center rounded-control border border-border bg-surface px-5 py-2.5 text-sm font-bold text-ink-secondary transition-colors hover:border-brand-primary/30 hover:bg-brand-primary-soft hover:text-brand-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+                >
+                  إغلاق
+                </button>
+              </div>
+            </motion.section>
+          </motion.div>
         )}
       </AnimatePresence>
     </header>

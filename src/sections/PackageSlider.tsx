@@ -14,6 +14,7 @@ interface PackageSliderProps {
 const PACKAGES = getDisplayablePackages();
 const AUTO_SPEED = 32;
 const RESUME_DELAY = 1400;
+const DRAG_THRESHOLD = 6;
 
 export function PackageSlider({ onSelectPackage }: PackageSliderProps) {
   const trackRef = useRef<HTMLDivElement | null>(null);
@@ -22,6 +23,7 @@ export function PackageSlider({ onSelectPackage }: PackageSliderProps) {
   const resumeAtRef = useRef(0);
   const draggingRef = useRef(false);
   const draggedRef = useRef(false);
+  const pointerIdRef = useRef<number | null>(null);
   const dragStartRef = useRef({ x: 0, scrollLeft: 0 });
 
   const shouldReduceMotion = Boolean(useReducedMotion());
@@ -32,6 +34,7 @@ export function PackageSlider({ onSelectPackage }: PackageSliderProps) {
 
   useEffect(() => {
     const track = trackRef.current;
+
     if (!track || shouldReduceMotion || PACKAGES.length < 2) return;
 
     const animate = (time: number) => {
@@ -66,7 +69,9 @@ export function PackageSlider({ onSelectPackage }: PackageSliderProps) {
     return () => {
       if (frameRef.current !== null) {
         cancelAnimationFrame(frameRef.current);
+        frameRef.current = null;
       }
+
       lastTimeRef.current = null;
     };
   }, [shouldReduceMotion]);
@@ -91,42 +96,67 @@ export function PackageSlider({ onSelectPackage }: PackageSliderProps) {
 
     pauseTemporarily();
 
-    if (event.pointerType === "mouse") {
-      draggingRef.current = true;
-      draggedRef.current = false;
+    if (event.pointerType !== "mouse" || event.button !== 0) return;
 
-      dragStartRef.current = {
-        x: event.clientX,
-        scrollLeft: track.scrollLeft,
-      };
+    draggingRef.current = true;
+    draggedRef.current = false;
+    pointerIdRef.current = event.pointerId;
 
-      track.setPointerCapture(event.pointerId);
-    }
+    dragStartRef.current = {
+      x: event.clientX,
+      scrollLeft: track.scrollLeft,
+    };
   };
 
   const handlePointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
     const track = trackRef.current;
-    if (!track || !draggingRef.current) return;
+
+    if (
+      !track ||
+      !draggingRef.current ||
+      pointerIdRef.current !== event.pointerId
+    ) {
+      return;
+    }
 
     const distance = event.clientX - dragStartRef.current.x;
 
-    if (Math.abs(distance) > 5) {
+    if (Math.abs(distance) > DRAG_THRESHOLD && !draggedRef.current) {
       draggedRef.current = true;
+
+      if (!track.hasPointerCapture(event.pointerId)) {
+        track.setPointerCapture(event.pointerId);
+      }
     }
 
-    track.scrollLeft = dragStartRef.current.scrollLeft - distance;
+    if (draggedRef.current) {
+      track.scrollLeft = dragStartRef.current.scrollLeft - distance;
+    }
   };
 
-  const handlePointerUp = () => {
-    if (draggingRef.current) {
-      draggingRef.current = false;
-
-      window.setTimeout(() => {
-        draggedRef.current = false;
-      }, 100);
+  const finishPointerInteraction = (
+    event?: React.PointerEvent<HTMLDivElement>,
+  ) => {
+    if (
+      event &&
+      pointerIdRef.current !== null &&
+      event.pointerId !== pointerIdRef.current
+    ) {
+      return;
     }
 
+    if (!draggingRef.current) return;
+
+    draggingRef.current = false;
+    pointerIdRef.current = null;
+
     pauseTemporarily();
+
+    if (draggedRef.current) {
+      window.setTimeout(() => {
+        draggedRef.current = false;
+      }, 150);
+    }
   };
 
   const handlePackageClick = (
@@ -154,9 +184,9 @@ export function PackageSlider({ onSelectPackage }: PackageSliderProps) {
       tabIndex={duplicate ? -1 : 0}
       aria-hidden={duplicate ? true : undefined}
       onClick={(event) => handlePackageClick(event, pkg)}
-      className="group w-[230px] shrink-0 overflow-hidden rounded-card border border-border bg-canvas text-right shadow-xs transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-1 hover:border-brand-primary/40 hover:shadow-card focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus sm:w-[270px] lg:w-[300px]"
+      className="group m-0 flex w-[230px] shrink-0 flex-col appearance-none overflow-hidden rounded-card border border-border bg-canvas p-0 text-right leading-none shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-brand-primary/40 hover:shadow-card focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus sm:w-[270px] lg:w-[300px]"
     >
-      <div className="relative aspect-[4/3] overflow-hidden bg-surface-muted">
+      <span className="relative m-0 block aspect-[4/3] w-full shrink-0 overflow-hidden bg-surface-muted p-0 leading-none">
         {pkg.cardImage ? (
           <img
             src={pkg.cardImage.src}
@@ -165,18 +195,21 @@ export function PackageSlider({ onSelectPackage }: PackageSliderProps) {
             height={pkg.cardImage.height}
             loading="lazy"
             draggable={false}
-            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+            className="absolute inset-0 m-0 block h-full w-full max-w-none object-cover p-0 transition-transform duration-500 group-hover:scale-105"
           />
         ) : (
-          <div className="h-full w-full bg-surface-muted" aria-hidden="true" />
+          <span
+            className="absolute inset-0 block bg-surface-muted"
+            aria-hidden="true"
+          />
         )}
-      </div>
+      </span>
 
-      <div className="flex min-h-[76px] items-center justify-center px-4 py-4">
-        <h3 className="font-display text-base font-bold leading-relaxed text-ink transition-colors group-hover:text-brand-primary sm:text-lg">
+      <span className="flex min-h-[76px] w-full items-center justify-center px-4 py-4 leading-normal">
+        <span className="font-display text-base font-bold leading-relaxed text-ink transition-colors group-hover:text-brand-primary sm:text-lg">
           {pkg.title}
-        </h3>
-      </div>
+        </span>
+      </span>
     </button>
   );
 
@@ -192,6 +225,7 @@ export function PackageSlider({ onSelectPackage }: PackageSliderProps) {
             <p className="mb-2 text-sm font-semibold text-brand-primary">
               رحلتك القادمة تبدأ من هنا
             </p>
+
             <h2
               id="package-slider-heading"
               className="font-display text-section font-bold leading-tight text-ink"
@@ -232,9 +266,9 @@ export function PackageSlider({ onSelectPackage }: PackageSliderProps) {
         }}
         onPointerDown={handlePointerDown}
         onPointerMove={handlePointerMove}
-        onPointerUp={handlePointerUp}
-        onPointerCancel={handlePointerUp}
-        onLostPointerCapture={handlePointerUp}
+        onPointerUp={finishPointerInteraction}
+        onPointerCancel={finishPointerInteraction}
+        onLostPointerCapture={finishPointerInteraction}
         onWheel={pauseTemporarily}
         onKeyDown={pauseTemporarily}
       >

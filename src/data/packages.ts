@@ -3,18 +3,11 @@ import type { PackageItem } from "@/src/types";
 
 /**
  * Al-Fahad Tourism (الفهد للسياحة) — Complete Source-Backed Travel Packages Catalogue
- * Primary source: `public/assets/aistudio/backages_4e76a40e.txt`
- * Scope: Only the 9 approved destinations (PROJECT_SPECIFICATION.md §2).
  *
  * Integrity rules:
- * - Exactly 6 real source-backed packages belonging to the 9 approved destinations.
- * - Maldives, Russia, Bosnia, and Mauritius have no confirmed packages yet.
- * - Prices remain null until confirmed (currency fixed to SAR).
- * - Every package links to a distinct, relevant local 960x720 WebP photograph.
- * - Full description, ordered route, hotel info, inclusions, and gallery paths
- *   are stored centrally for both PackageCard and the upcoming details modal.
- * - Thailand preserves both source hotel names without assigning either hotel to
- *   the 4-night or 3-night stay.
+ * - Packages use only approved destination IDs.
+ * - Prices and dates are based on the confirmed offer details.
+ * - Package images must exist in public/images/ before publication.
  */
 
 const GEORGIA_COVER = {
@@ -55,6 +48,13 @@ const SRI_LANKA_COVER = {
 const THAILAND_COVER = {
   src: getDestinationCoverPath("thailand", "webp"),
   alt: "السواحل الاستوائية والصخور الخضراء في بوكيت بتايلند",
+  width: 960,
+  height: 720,
+} as const;
+
+const RUSSIA_COVER = {
+  src: getPackageCoverPath("russia-moscow-january-2027", "webp"),
+  alt: "عرض الفهد للسياحة إلى موسكو في يناير 2027",
   width: 960,
   height: 720,
 } as const;
@@ -267,6 +267,62 @@ export const PACKAGES: PackageItem[] = [
     galleryImages: [{ ...THAILAND_COVER }],
     sortOrder: 6,
     isFeatured: false,
+    isPublished: true,
+    dataStatus: "confirmed",
+  },
+  {
+    id: "pkg-russia-moscow-january-2027",
+    slug: "russia-moscow-january-2027",
+    title: "عرض روسيا (موسكو) – يناير 2027",
+    countryId: "russia",
+    countryNameAr: "روسيا",
+    durationDays: 8,
+    durationNights: 7,
+    travelerCount: 2,
+    priceAmount: 5544,
+    currency: "SAR",
+    departureDate: "2027-01-08",
+    returnDate: "2027-01-15",
+    route: [{ locationAr: "موسكو", nights: 7 }],
+    summary:
+      "رحلة إلى موسكو لمدة 8 أيام و7 ليالٍ لشخصين، من 8 إلى 15 يناير 2027. تشمل الإقامة في فندق 4 نجوم مع الإفطار، واختيار 3 فعاليات من قائمة الأنشطة المتاحة، إضافة إلى الخدمات الموضحة في تفاصيل العرض.",
+    cardExcerptAr:
+      "رحلة موسكو لشخصين في يناير 2027، مع فندق 4 نجوم واختيار 3 فعاليات من القائمة.",
+    hotelInfoAr: "فندق 4 نجوم، غرفة مزدوجة مع وجبة الإفطار",
+    highlights: [
+      "اختيار 3 فعاليات من أصل 6 فعاليات متاحة",
+      "استقبال وتوديع بسيارة مرسيدس",
+      "متابعة ودعم مستمر",
+    ],
+    includedItems: [
+      "الإقامة في فندق 4 نجوم بغرفة مزدوجة",
+      "وجبة الإفطار",
+      "اختيار 3 فعاليات من قائمة الأنشطة",
+      "استقبال وتوديع بسيارة مرسيدس",
+      "التأشيرة الإلكترونية",
+      "فتح حساب بنكي",
+      "متابعة ودعم مستمر",
+    ],
+    sightseeingTours: [
+      "السيرك",
+      "الكروز",
+      "التلفريك",
+      "عربات الهاسكي",
+      "ركوب الخيل",
+      "التيبونج",
+    ],
+    excludedItems: ["تذاكر الطيران الدولية"],
+    travelNotes: [
+      "السعر الإجمالي للشخصين هو 5,544 ريال سعودي.",
+      "يختار العميل 3 فعاليات فقط من قائمة الأنشطة الستة.",
+      "موعد المغادرة 8 يناير 2027 والعودة 15 يناير 2027.",
+    ],
+    reviewNote:
+      "تفاصيل السعر والمدة والتواريخ وعدد المسافرين والخدمات مأخوذة من إعلان العرض وتأكيدات المالك. تذاكر الطيران غير مشمولة.",
+    cardImage: { ...RUSSIA_COVER },
+    galleryImages: [{ ...RUSSIA_COVER }],
+    sortOrder: 7,
+    isFeatured: true,
     isPublished: true,
     dataStatus: "confirmed",
   },

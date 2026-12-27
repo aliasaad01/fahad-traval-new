@@ -418,7 +418,7 @@ export function Footer() {
                     <button
                       type="button"
                       onClick={() => setActiveModal(item.id)}
-                      className="text-xs text-white/75 transition-colors hover:text-[#8fd0ff] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:text-sm"
+                      className="text-xs text-white/75 transition-colors hover:text-[#8fd0ff] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:text-sm cursor-pointer"
                     >
                       {item.label}
                     </button>

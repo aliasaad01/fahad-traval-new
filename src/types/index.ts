@@ -60,8 +60,15 @@ export interface PackageItem {
   /** Optional — omit price in UI when null */
   priceAmount: number | null;
   currency: CurrencyCode;
+
+  /** Optional fixed departure date in ISO format: YYYY-MM-DD */
+  departureDate?: string;
+  /** Optional fixed return date in ISO format: YYYY-MM-DD */
+  returnDate?: string;
+
   route: PackageRouteStop[];
-  /** Full source Arabic description shown inside the future details popup */
+
+  /** Full source Arabic description shown inside the details popup */
   summary: string | null;
   /** Short scannable card excerpt derived from source description, ending with '...' */
   cardExcerptAr?: string | null;
@@ -69,6 +76,16 @@ export interface PackageItem {
   hotelInfoAr?: string | null;
   /** Structured inclusion bullets derived strictly from source description */
   includedItems: string[];
+  /** Main trip advantages, only when supported by confirmed package information */
+  highlights?: string[];
+  /** Specific sightseeing tours and activities confirmed in the package source */
+  sightseeingTours?: string[];
+  /** Main attractions or landmarks explicitly associated with the itinerary */
+  destinationHighlights?: string[];
+  /** Items explicitly stated as excluded from the package */
+  excludedItems?: string[];
+  /** Additional travel conditions or details requiring customer attention */
+  travelNotes?: string[];
   /** Optional note flagging items requiring owner review before publishing */
   reviewNote?: string;
   /** Null until approved package-specific cover image is provided */

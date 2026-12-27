@@ -14,14 +14,14 @@ import { SITE_CONFIG } from "@/src/data/siteContent";
 import type { PackageItem } from "@/src/types";
 
 /**
- * Al-Fahad Tourism (الفهد للسياحة) — Header, Hero, Featured Benefits, Package Listing,
- * Animated Editorial Brand Statement, Package Details Modal, and Floating WhatsApp.
- * The destination discovery section and subsequent homepage sections will be added after approval.
+ * Al-Fahad Tourism (الفهد للسياحة)
+ * Shared package selection and details modal across the website.
  */
 export default function App() {
   const [selectedPackage, setSelectedPackage] = useState<PackageItem | null>(
     null,
   );
+
   const modalTriggerRef = useRef<HTMLElement | null>(null);
 
   const handleSelectPackage = (
@@ -33,6 +33,7 @@ export default function App() {
       (document.activeElement instanceof HTMLElement
         ? document.activeElement
         : null);
+
     setSelectedPackage(pkg);
   };
 
@@ -46,21 +47,28 @@ export default function App() {
       lang={SITE_CONFIG.lang}
       className="min-h-dvh bg-canvas text-ink"
     >
-      <Header />
+      <Header onSelectPackage={handleSelectPackage} />
+
       <main>
         <Hero />
         <FeaturedBenefits />
+
         <PackageListing
           selectedPackageId={selectedPackage?.id ?? null}
           onSelectPackage={handleSelectPackage}
         />
+
         <BrandStatement />
         <WorldGlobe />
+
         <PackageSlider onSelectPackage={handleSelectPackage} />
+
         <CustomerReviews />
       </main>
+
       <Footer />
       <FloatingWhatsApp />
+
       <PackageDetailsModal
         pkg={selectedPackage}
         onClose={handleCloseModal}
