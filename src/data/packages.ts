@@ -69,7 +69,7 @@ export const PACKAGES: PackageItem[] = [
     durationDays: 7,
     durationNights: 6,
     travelerCount: 2,
-    priceAmount: 5000,
+    priceAmount: 4790,
     currency: "SAR",
     route: [
       { locationAr: "تبليسي", nights: 2 },
@@ -106,7 +106,7 @@ export const PACKAGES: PackageItem[] = [
     durationDays: 7,
     durationNights: 6,
     travelerCount: 2,
-    priceAmount: 5000,
+    priceAmount: 3890,
     currency: "SAR",
     route: [
       { locationAr: "باكو", nights: 2 },
@@ -141,7 +141,7 @@ export const PACKAGES: PackageItem[] = [
     durationDays: 7,
     durationNights: 6,
     travelerCount: 2,
-    priceAmount: 5000,
+    priceAmount: 3990,
     currency: "SAR",
     route: [{ locationAr: "إسطنبول", nights: 6 }],
     summary:
@@ -173,7 +173,7 @@ export const PACKAGES: PackageItem[] = [
     durationDays: 7,
     durationNights: 6,
     travelerCount: 2,
-    priceAmount: 5000,
+    priceAmount: 3750,
     currency: "SAR",
     route: [{ locationAr: "طرابزون", nights: 6 }],
     summary:
@@ -205,7 +205,7 @@ export const PACKAGES: PackageItem[] = [
     durationDays: 8,
     durationNights: 7,
     travelerCount: 2,
-    priceAmount: 5000,
+    priceAmount: 3890,
     currency: "SAR",
     route: [
       { locationAr: "نيغومبو", nights: 1 },
@@ -243,7 +243,7 @@ export const PACKAGES: PackageItem[] = [
     durationDays: 8,
     durationNights: 7,
     travelerCount: 2,
-    priceAmount: 5000,
+    priceAmount: 5625,
     currency: "SAR",
     route: [
       { locationAr: "فوكيت", nights: 4 },
