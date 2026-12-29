@@ -1,5 +1,13 @@
 import { useEffect, useState } from "react";
-import { MessageCircle, X, ChevronLeft } from "lucide-react";
+import { MessageCircle, X, ChevronLeft, Mail } from "lucide-react";
+import {
+  SiInstagram,
+  SiTiktok,
+  SiSnapchat,
+  SiVisa,
+  SiMastercard,
+  SiApplepay,
+} from "react-icons/si";
 import { FOOTER_BRAND_CONFIG, SITE_CONFIG } from "@/src/data/siteContent";
 
 type PolicyKey = "payment" | "cancellation" | "privacy" | "faq";
@@ -12,70 +20,240 @@ const FOOTER_ITEMS: { id: PolicyKey; label: string }[] = [
 ];
 
 const WHATSAPP_URL = `https://wa.me/${SITE_CONFIG.contact.whatsappNumber}`;
+const CONTACT_EMAIL = "fahd.alfaran75@gmail.com";
+
+const SOCIAL_LINKS = [
+  {
+    name: "Instagram",
+    href: "https://www.instagram.com/alfahad_tourism?evlk=bGFhNnF4cTBtZjJ6&utm_source=qr",
+    icon: SiInstagram,
+    color: "#E4405F",
+  },
+  {
+    name: "TikTok",
+    href: "https://www.tiktok.com/@alfahad_tourism0?_r=1&_t=ZS-9CbjFiqEM0i",
+    icon: SiTiktok,
+    color: "#ffffff",
+  },
+  {
+    name: "Snapchat",
+    href: "https://snapchat.com/t/PxM1P47G",
+    icon: SiSnapchat,
+    color: "#FFFC00",
+  },
+];
+
+const PAYMENT_METHODS = [
+  { name: "Bank Transfer", label: "تحويل بنكي", kind: "text" },
+  { name: "Tabby", label: "tabby", kind: "tabby" },
+  { name: "STC Pay", label: "stc pay", kind: "stc" },
+  { name: "Apple Pay", label: "Apple Pay", kind: "apple" },
+  { name: "Mastercard", label: "Mastercard", kind: "mastercard" },
+  { name: "Visa", label: "VISA", kind: "visa" },
+  { name: "Tamara", label: "tamara", kind: "tamara" },
+];
 
 const FAQS = [
   {
-    question: "كيف أقدر أحجز رحلة؟",
+    question: "هل يمكنكم تصميم رحلة خاصة حسب رغبتي؟",
     answer:
-      "تقدر تتواصل معنا عبر واتساب، وتخبرنا بالوجهة والموعد وعدد المسافرين، ومنساعدك بالتعرّف على الخيارات المتاحة وتفاصيل الحجز.",
+      "نعم بالتأكيد. نقدم باقات سفر مخصصة حسب وجهتك المفضلة وميزانيتك وعدد الأيام، سواء كانت رحلة عائلية أو تجربة فردية أو رحلة شهر عسل.",
   },
   {
-    question: "هل الأسعار المعروضة نهائية؟",
+    question: "ما هي الدول التي تشملها خدماتكم؟",
     answer:
-      "الأسعار المعروضة هي أسعار ابتدائية، وقد تختلف حسب موعد السفر والتوفر وتفاصيل العرض. يتم تأكيد السعر النهائي قبل إتمام الحجز.",
+      "نعمل على تنظيم رحلات إلى مجموعة واسعة من الوجهات في دول الخليج وأوروبا وآسيا وغيرها، ونعمل على تحديث الوجهات والعروض الموسمية باستمرار. تواصل معنا للتأكد من توفر وجهتك.",
   },
   {
-    question: "هل أقدر أختار وجهة غير الموجودة ضمن الباقات؟",
+    question: "هل تشمل باقاتكم تذاكر الطيران والإقامة؟",
     answer:
-      "تقدر تتواصل معنا للاستفسار عن الوجهات والبرامج الأخرى، وسيتم توضيح الخيارات المتاحة حسب الطلب.",
+      "تختلف تفاصيل كل باقة. كثير من عروضنا لا تشمل تذاكر الطيران، بينما تشمل الإقامة في الفنادق والخدمات الموضحة في تفاصيل العرض. نوضح لك ما يشمله السعر وما لا يشمله قبل تأكيد الحجز.",
   },
   {
-    question: "هل أقدر أعدّل أو ألغي حجزي؟",
+    question: "هل أستطيع الحجز لرحلة عائلية أو جماعية؟",
     answer:
-      "إمكانية التعديل أو الإلغاء تعتمد على شروط الحجز ومزود الخدمة. يُرجى التواصل معنا لمعرفة الشروط والرسوم الخاصة بحجزك.",
+      "بكل تأكيد. ننظم الرحلات العائلية ورحلات الشركات والمجموعات السياحية، مع خيارات تناسب عدد المسافرين واحتياجاتهم.",
   },
   {
-    question: "كيف أتواصل مع الفهد للسياحة؟",
+    question: "متى يجب أن أحجز الرحلة؟ وما هي طرق الدفع المتاحة؟",
     answer:
-      "يمكنك التواصل معنا مباشرة عبر زر واتساب الموجود في الموقع للاستفسار عن الباقات والحجوزات.",
+      "يفضل الحجز قبل موعد السفر بمدة تتراوح بين أسبوعين وأربعة أسابيع، وقد تحتاج بعض المواسم والوجهات إلى حجز مبكر أكثر. تتوفر وسائل الدفع بحسب الخدمة وشروط مزود الدفع.",
   },
   {
-    question: "ما طرق الدفع المتاحة؟",
+    question: "ماذا يحدث في حال إلغاء الرحلة؟",
     answer:
-      "تشمل طرق الدفع المعلنة تابي وتمارا، وذلك بحسب توفر الخدمة وشروط الموافقة لدى مزود الدفع.",
+      "تختلف شروط الإلغاء والاسترجاع حسب نوع الحجز والفندق وشركة الطيران ومزود الخدمة. نوضح لك الشروط والرسوم المرتبطة بحجزك قبل تأكيده.",
+  },
+  {
+    question: "كيف يمكنني التواصل معكم أو حجز استشارة؟",
+    answer:
+      "يمكنك التواصل معنا عبر واتساب أو الهاتف أو البريد الإلكتروني. فريقنا مستعد لمساعدتك في الاستفسارات واختيار البرنامج المناسب.",
+  },
+  {
+    question: "ما هي طرق الدفع المتاحة؟",
+    answer:
+      "نوفر وسائل دفع متعددة بحسب الخدمة، وقد تشمل التحويل البنكي والبطاقات ووسائل الدفع الإلكتروني المتاحة وقت الحجز. يمكنك التواصل معنا لمعرفة الوسائل المتوفرة لطلبك.",
+  },
+  {
+    question: "هل يجب سداد المبلغ كاملاً مرة واحدة عند الحجز؟",
+    answer:
+      "تختلف آلية السداد بحسب البرنامج ومزودي الخدمة. قد تتوفر إمكانية دفع عربون لتأكيد الحجز، على أن يُستكمل المبلغ وفق المواعيد والشروط المحددة في عرض السعر أو العقد.",
+  },
+  {
+    question: "هل يُسمح باسترداد العربون إذا واجهتني ظروف تمنعني من السفر؟",
+    answer:
+      "يعتمد ذلك على سياسة البرنامج والفندق وشركات الطيران ومزودي الخدمة. يمكننا دراسة الخيارات المتاحة، مثل تعديل الموعد أو تأجيل الرحلة أو تحويل الحجز، إذا كانت الشروط تسمح بذلك.",
+  },
+  {
+    question: "هل شركتكم مرخصة وموثوقة؟",
+    answer:
+      "نحرص في الفهد للسياحة على أن تكون التعاملات واضحة وموثقة، مع توضيح تفاصيل الخدمات والأسعار والشروط في مستندات الحجز والفواتير. ويمكنك طلب معلومات الترخيص والوثائق الرسمية قبل إتمام الحجز.",
+  },
+  {
+    question: "هل يمكنني اختيار فنادق معينة للحجز؟",
+    answer:
+      "نعم، يمكنك إخبارنا بالفندق الذي تفضله، وسنعمل على التحقق من توفره وسعره وشروطه. يعتمد تأكيد الاختيار على التوفر وقت الحجز.",
+  },
+  {
+    question: "هل إقامة الأطفال مجانية في الفندق؟",
+    answer:
+      "يختلف ذلك حسب سياسة الفندق وعمر الطفل ونوع الغرفة. بعض الفنادق توفر إقامة مجانية للأطفال ضمن شروط محددة، بينما قد تفرض فنادق أخرى رسوماً إضافية. نوضح لك التفاصيل قبل تأكيد الحجز.",
+  },
+  {
+    question: "إذا وصلت في الفجر إلى الفندق، هل تُحسب تلك الليلة ضمن الإقامة؟",
+    answer:
+      "يعتمد ذلك على وقت تسجيل الدخول وسياسة الفندق. في العادة يكون تسجيل الدخول بعد الظهر، وقد يتطلب الوصول المبكر حجز الليلة السابقة أو دفع رسوم إضافية. يمكننا التنسيق مع الفندق حسب الإمكانية.",
+  },
+  {
+    question: "هل أستطيع استبدال الفندق أو السائق في حالة لم يعجبني؟",
+    answer:
+      "إذا واجهت مشكلة أثناء الرحلة، تواصل مع فريق خدمة العملاء وسنعمل على مساعدتك ودراسة إمكانية تغيير الفندق أو السائق وفق التوفر وشروط مزود الخدمة.",
+  },
+  {
+    question: "هل يمكنني حجز فندق فقط دون أي خدمات إضافية؟",
+    answer:
+      "نعم، يمكنك الاستفسار عن حجز فندق فقط، كما يمكنك إضافة خدمات أخرى مثل النقل والجولات السياحية حسب رغبتك وتوفر الخدمة.",
+  },
+  {
+    question: "هل يمكنني حجز سائق مع سيارة فقط بدون خدمات إضافية؟",
+    answer:
+      "نعم، يمكنك طلب خدمة سائق مع سيارة بشكل مستقل للتنقل داخل المدينة أو للجولات السياحية، بحسب الوجهة والتوفر.",
+  },
+  {
+    question:
+      "هل يمكنني التواصل مع خدمة العملاء في الدول التي تقدمون فيها خدمات؟",
+    answer:
+      "يمكنك التواصل مع فريقنا عبر قنوات الاتصال الرسمية الموضحة في الموقع. وتختلف طبيعة الدعم المحلي وساعات توفره حسب الوجهة والخدمة المتفق عليها.",
+  },
+  {
+    question: "كيف يمكنني البدء في عملية الحجز معكم؟",
+    answer:
+      "ببساطة، تواصل معنا عبر واتساب أو الهاتف أو البريد الإلكتروني، وأخبرنا بالوجهة وتاريخ السفر وعدد المسافرين. سنساعدك في اختيار البرنامج المناسب وتوضيح تفاصيل الحجز.",
+  },
+  {
+    question: "هل يمكنني تعديل البرنامج السياحي الموجود بالموقع وفق احتياجاتي؟",
+    answer:
+      "نعم، يمكنك طلب تعديل البرنامج من حيث عدد الأيام والمدن والأنشطة والخدمات. تعتمد إمكانية التعديل على توفر الخدمات وأي فروقات في الأسعار.",
+  },
+  {
+    question: "هل هناك إمكانية لتأجيل البرنامج بعد الحجز؟",
+    answer:
+      "قد يكون التأجيل متاحاً وفق سياسة الفنادق وشركات الطيران ومزودي الخدمات. نتحقق من الشروط والتكاليف ونوضح لك البدائل الممكنة قبل إجراء التعديل.",
+  },
+  {
+    question: "ما الذي يضمن أن يكون البرنامج السياحي كما هو محدد في الاتفاق؟",
+    answer:
+      "نحرص على توثيق تفاصيل البرنامج والخدمات والأسعار في عرض الحجز أو العقد أو الفاتورة. ننصح بمراجعة هذه التفاصيل قبل السداد، ويمكنك التواصل معنا أثناء الرحلة عند الحاجة للمساعدة.",
+  },
+  {
+    question: "هل من الأفضل أن آخذ معي نقوداً كاش أم بطاقة فيزا عند السفر؟",
+    answer:
+      "يفضل الجمع بين الاثنين متى كان ذلك مناسباً. يمكن استخدام البطاقة في الفنادق والمتاجر التي تقبلها، والاحتفاظ بمبلغ نقدي للمصروفات اليومية والأماكن التي لا تقبل البطاقات. تحقق من وسائل الدفع المقبولة في وجهتك قبل السفر.",
+  },
+  {
+    question: "ما هي الأسباب التي تجعلني أختار خدمات الفهد للسياحة؟",
+    answer:
+      "نحرص في الفهد للسياحة على تقديم تجربة سفر مريحة من التخطيط حتى العودة، من خلال برامج قابلة للتخصيص، ووضوح تفاصيل الأسعار والخدمات، والمساعدة في تنظيم الرحلات والخدمات الإضافية مثل التأشيرات وتأمين السفر والرخصة الدولية.",
+  },
+  {
+    question: "هل يمكنكم استخراج رخصة القيادة الدولية لي؟",
+    answer:
+      "يمكنك التواصل معنا للاستفسار عن خدمة استخراج الرخصة الدولية ومتطلباتها والمدة المتوقعة، وفق الشروط والإجراءات المعمول بها.",
   },
 ];
+
+function PaymentLogos({ compact = false }: { compact?: boolean }) {
+  return (
+    <div
+      className={`flex flex-wrap items-center justify-center ${compact ? "gap-2" : "gap-3"}`}
+      aria-label="وسائل الدفع"
+    >
+      {PAYMENT_METHODS.map((method) => (
+        <div
+          key={method.name}
+          title={method.label}
+          className={`flex items-center justify-center rounded-lg border border-gray-200 bg-white px-3 py-2 shadow-sm ${compact ? "min-h-10 min-w-[76px]" : "min-h-12 min-w-[88px]"}`}
+        >
+          {method.kind === "visa" && (
+            <SiVisa className="h-7 w-12 text-[#1A1F71]" aria-label="Visa" />
+          )}
+          {method.kind === "mastercard" && (
+            <SiMastercard
+              className="h-7 w-10 text-[#EB001B]"
+              aria-label="Mastercard"
+            />
+          )}
+          {method.kind === "apple" && (
+            <SiApplepay
+              className="h-7 w-12 text-black"
+              aria-label="Apple Pay"
+            />
+          )}
+          {method.kind === "tabby" && (
+            <span
+              dir="ltr"
+              className="text-lg font-black tracking-tight text-[#20B58A]"
+            >
+              tabby
+            </span>
+          )}
+          {method.kind === "tamara" && (
+            <span
+              dir="ltr"
+              className="text-lg font-black tracking-tight text-[#762C65]"
+            >
+              tamara
+            </span>
+          )}
+          {method.kind === "stc" && (
+            <span
+              dir="ltr"
+              className="text-base font-black tracking-tight text-[#5B2C91]"
+            >
+              stc pay
+            </span>
+          )}
+          {method.kind === "text" && (
+            <span className="whitespace-nowrap text-xs font-bold text-sky-700">
+              {method.label}
+            </span>
+          )}
+        </div>
+      ))}
+    </div>
+  );
+}
 
 function PolicyContent({ type }: { type: PolicyKey }) {
   if (type === "payment") {
     return (
       <div className="space-y-6">
         <p className="text-sm leading-8 text-gray-600">
-          نحرص في الفهد للسياحة على توفير خيارات دفع مرنة ومريحة، وتشمل وسائل
-          الدفع المعلنة لدينا:
+          نحرص في الفهد للسياحة على توفير خيارات دفع مريحة، وتختلف الوسائل
+          المتاحة بحسب الخدمة وقيمة الحجز وشروط مزود الدفع.
         </p>
 
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <div className="flex min-h-28 flex-col items-center justify-center rounded-xl border border-gray-200 bg-white p-5">
-            <span
-              dir="ltr"
-              className="text-3xl font-extrabold tracking-tight text-[#3b245e]"
-            >
-              tabby
-            </span>
-            <span className="mt-2 text-xs text-gray-500">تابي</span>
-          </div>
-
-          <div className="flex min-h-28 flex-col items-center justify-center rounded-xl border border-gray-200 bg-white p-5">
-            <span
-              dir="ltr"
-              className="text-3xl font-extrabold tracking-tight text-[#762c65]"
-            >
-              tamara
-            </span>
-            <span className="mt-2 text-xs text-gray-500">تمارا</span>
-          </div>
-        </div>
+        <PaymentLogos />
 
         <div className="rounded-xl bg-[#f2f8fc] p-4">
           <h4 className="mb-2 font-bold text-gray-900">ملاحظات مهمة</h4>
@@ -317,7 +495,8 @@ function PolicyContent({ type }: { type: PolicyKey }) {
           </h4>
           <p>
             قد يتم تحديث سياسة الخصوصية من وقت لآخر، وتُنشر النسخة الأحدث في هذه
-            الصفحة. لأي استفسار متعلق بالخصوصية، يمكن التواصل معنا عبر واتساب.
+            الصفحة. لأي استفسار متعلق بالخصوصية، يمكن التواصل معنا عبر واتساب أو
+            البريد الإلكتروني.
           </p>
         </section>
 
@@ -374,11 +553,12 @@ export function Footer() {
     };
 
     document.addEventListener("keydown", handleEscape);
+    const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
 
     return () => {
       document.removeEventListener("keydown", handleEscape);
-      document.body.style.overflow = "";
+      document.body.style.overflow = previousOverflow;
     };
   }, [activeModal]);
 
@@ -386,39 +566,68 @@ export function Footer() {
     <>
       <footer dir="rtl" className="w-full bg-[#08345a] text-white">
         <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-          <div className="flex flex-col items-center justify-between gap-6 md:flex-row">
-            <a
-              href="#hero"
-              className="flex items-center gap-3"
-              aria-label="العودة إلى الرئيسية"
-            >
-              <img
-                src={`/assets/brand/al-fahad-logo-circle.png`}
-                alt={FOOTER_BRAND_CONFIG.logoAltAr}
-                width={64}
-                height={64}
-                loading="lazy"
-                className="h-14 w-14 rounded-lg object-contain p-1 sm:h-16 sm:w-16"
-              />
+          <div className="grid grid-cols-1 gap-8 md:grid-cols-3 md:items-center ">
+            {/* Brand */}
+            <div className="flex flex-col items-center gap-4 md:items-start">
+              <a
+                href="#hero"
+                className="flex items-center gap-3"
+                aria-label="العودة إلى الرئيسية"
+              >
+                <img
+                  src="/assets/brand/al-fahad-logo-circle.png"
+                  alt={FOOTER_BRAND_CONFIG.logoAltAr}
+                  width={64}
+                  height={64}
+                  loading="lazy"
+                  className="h-14 w-14 rounded-lg object-contain p-1 sm:h-16 sm:w-16"
+                />
+                <div>
+                  <p className="font-display text-base font-bold">
+                    {FOOTER_BRAND_CONFIG.nameAr}
+                  </p>
+                  <p dir="ltr" className="mt-0.5 text-[10px] text-white/60">
+                    {FOOTER_BRAND_CONFIG.nameEn}
+                  </p>
+                </div>
+              </a>
 
-              <div>
-                <p className="font-display text-base font-bold">
-                  {FOOTER_BRAND_CONFIG.nameAr}
-                </p>
-                <p dir="ltr" className="mt-0.5 text-[10px] text-white/60">
-                  {FOOTER_BRAND_CONFIG.nameEn}
-                </p>
+              <div className="flex items-center gap-3">
+                {SOCIAL_LINKS.map((social) => {
+                  const Icon = social.icon;
+                  return (
+                    <a
+                      key={social.name}
+                      href={social.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`حساب الفهد للسياحة على ${social.name}`}
+                      title={social.name}
+                      className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/35 transition-all hover:-translate-y-1 hover:border-white hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                    >
+                      <Icon
+                        className="h-5 w-5"
+                        style={{ color: social.color }}
+                        aria-hidden="true"
+                      />
+                    </a>
+                  );
+                })}
               </div>
-            </a>
+            </div>
 
-            <nav aria-label="سياسات ومعلومات الموقع">
-              <ul className="flex flex-wrap items-center justify-center gap-x-5 gap-y-3">
+            {/* Footer links */}
+            <nav
+              aria-label="سياسات ومعلومات الموقع"
+              className="flex flex-col items-center"
+            >
+              <ul className="flex flex-wrap items-center justify-center gap-x-5 gap-y-4">
                 {FOOTER_ITEMS.map((item) => (
                   <li key={item.id}>
                     <button
                       type="button"
                       onClick={() => setActiveModal(item.id)}
-                      className="text-xs text-white/75 transition-colors hover:text-[#8fd0ff] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:text-sm cursor-pointer"
+                      className="cursor-pointer text-sm text-white/75 transition-colors hover:text-[#8fd0ff] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
                     >
                       {item.label}
                     </button>
@@ -427,19 +636,40 @@ export function Footer() {
               </ul>
             </nav>
 
-            <a
-              href={WHATSAPP_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full border border-white/25 px-4 py-2 text-xs font-semibold transition-colors hover:border-[#8fd0ff] hover:bg-white/10 hover:text-[#8fd0ff] sm:text-sm"
-            >
-              <MessageCircle className="h-4 w-4" aria-hidden="true" />
-              تواصل معنا
-            </a>
+            {/* Contact */}
+            <div className="flex flex-col items-center gap-4 md:items-end">
+              <a
+                href={WHATSAPP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-full border border-white/25 px-4 py-2 text-sm font-semibold transition-colors hover:border-[#8fd0ff] hover:bg-white/10 hover:text-[#8fd0ff]"
+              >
+                <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                تواصل معنا عبر واتساب
+              </a>
+
+              <a
+                href={`mailto:${CONTACT_EMAIL}`}
+                dir="ltr"
+                className="inline-flex items-center gap-2 text-sm text-white/80 transition-colors hover:text-[#8fd0ff]"
+              >
+                <Mail className="h-4 w-4" aria-hidden="true" />
+                {CONTACT_EMAIL}
+              </a>
+            </div>
           </div>
 
+          {/* Payment methods */}
+          <div className="mt-8 border-t border-white/15 pt-6">
+            <p className="mb-4 text-center text-xs font-semibold text-white/70">
+              وسائل الدفع
+            </p>
+            <PaymentLogos compact />
+          </div>
+
+          {/* Copyright */}
           <div className="mt-6 border-t border-white/15 pt-4 text-center">
-            <p className="text-[11px] text-white/55 sm:text-xs">
+            <p className="text-xs leading-7 text-white/65">
               © {currentYear} {FOOTER_BRAND_CONFIG.rightsLabelAr}
             </p>
           </div>
