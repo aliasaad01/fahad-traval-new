@@ -28,7 +28,7 @@ export const SEO_CONFIG: SeoConfig = {
   themeColor: "#08345a",
 
   tracking: {
-    gtmContainerId: "GTM-M25DSF9B",
+    gtmContainerId: "GTM-5JRP7M2R",
     ga4MeasurementId: "G-KK2LBX1ZWW",
     tiktokPixelId: "D8MJEBBC77U5A3AIABAG",
     searchConsoleVerification: null,
