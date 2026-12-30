@@ -2,4 +2,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://fahad-travel.com/sitemap.xml
+Sitemap: https://www.fahad-travel.com/sitemap.xml
