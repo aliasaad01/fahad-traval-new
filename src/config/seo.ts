@@ -4,11 +4,8 @@ import { SITE_CONFIG } from "@/src/data/siteContent";
 /**
  * Al-Fahad Tourism — SEO & Tracking Configuration.
  *
- * Reuses the tracking identifiers from the previous website.
- * GTM is intended to be the primary Google tracking entry point.
- *
- * Search Console verification and OG image remain unset
- * until their values and assets are confirmed.
+ * Uses the existing www production domain and tracking identifiers.
+ * GTM remains the primary Google tracking entry point.
  */
 export const SEO_CONFIG: SeoConfig = {
   siteName: SITE_CONFIG.brand.nameEn,
@@ -22,7 +19,7 @@ export const SEO_CONFIG: SeoConfig = {
   defaultDescription:
     "الفهد للسياحة — اكتشف وجهات سياحية وباقات سفر متنوعة، وتواصل معنا لتنظيم رحلتك.",
 
-  canonicalUrl: "https://fahad-travel.com",
+  canonicalUrl: "https://www.fahad-travel.com",
 
   faviconPath: SITE_CONFIG.brand.logoPath,
 
