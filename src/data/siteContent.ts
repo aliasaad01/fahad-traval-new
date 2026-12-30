@@ -31,7 +31,7 @@ export const SITE_CONFIG: SiteConfig = {
     locale: "en-US",
   },
   contact: {
-    whatsappNumber: "966543737559",
+    whatsappNumber: "966567000039",
     whatsappBaseUrl: null,
   },
 };
